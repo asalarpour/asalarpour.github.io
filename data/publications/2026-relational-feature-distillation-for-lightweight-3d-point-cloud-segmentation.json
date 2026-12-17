@@ -9,19 +9,24 @@
   ],
   "year": 2026,
   "venue_short": "NeurIPS",
-  "venue": "Conference on Neural Information Processing Systems (NeurIPS), 2026.",
+  "venue": "Advances in Neural Information Processing Systems (NeurIPS), 2026.",
   "type": "Conference paper",
   "status": "Accepted",
   "featured": true,
-  "order": 1,
+  "order": 3,
   "topics": [
     "3D vision",
     "Semantic segmentation",
     "Knowledge distillation",
     "Efficient deep learning"
   ],
-  "note": "Main Track · Poster",
+  "note": "",
   "award": "",
   "image": "",
-  "links": {}
+  "links": {
+    "paper": "https://neurips.cc/virtual/2026/poster/148750",
+    "project": "https://m-saeid.github.io/TopoPT/",
+    "code": "https://github.com/m-saeid/TopoPT"
+  },
+  "highlight": "Main-track poster"
 }

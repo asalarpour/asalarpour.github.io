@@ -11,7 +11,7 @@
   ],
   "year": 2025,
   "venue_short": "CVPRW",
-  "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW), AdvML Workshop, pp. 3630–3638, 2025.",
+  "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW), AdvML Workshop, pp. 3591–3599, 2025.",
   "type": "Workshop paper",
   "status": "Published",
   "featured": false,
@@ -25,6 +25,8 @@
   "image": "",
   "links": {
     "paper": "https://openaccess.thecvf.com/content/CVPR2025W/AdvML/html/MohajerAnsari_Attention-Aware_Temporal_Adversarial_Shadows_on_Traffic_Sign_Sequences_CVPRW_2025_paper.html",
-    "pdf": "https://openaccess.thecvf.com/content/CVPR2025W/AdvML/papers/MohajerAnsari_Attention-Aware_Temporal_Adversarial_Shadows_on_Traffic_Sign_Sequences_CVPRW_2025_paper.pdf"
-  }
+    "pdf": "https://openaccess.thecvf.com/content/CVPR2025W/AdvML/papers/MohajerAnsari_Attention-Aware_Temporal_Adversarial_Shadows_on_Traffic_Sign_Sequences_CVPRW_2025_paper.pdf",
+    "doi": "https://doi.org/10.1109/CVPRW67362.2025.00344"
+  },
+  "equal_first": true
 }

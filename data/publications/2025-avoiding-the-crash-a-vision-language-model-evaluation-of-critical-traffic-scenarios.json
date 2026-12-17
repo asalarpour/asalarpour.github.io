@@ -10,7 +10,7 @@
   "year": 2025,
   "venue_short": "SAE",
   "venue": "SAE Technical Paper 2025-01-8213, 2025.",
-  "type": "Conference paper",
+  "type": "Technical report",
   "status": "Published",
   "featured": false,
   "order": 21,
@@ -19,7 +19,7 @@
     "Autonomous driving"
   ],
   "note": "",
-  "award": "Best Paper Award",
+  "award": "SAE International Outstanding Student Paper Award (2026)",
   "image": "",
   "links": {
     "paper": "https://doi.org/10.4271/2025-01-8213",

@@ -1,19 +1,30 @@
 {
-  "intro": "I contribute to the research community through peer review, program committees, academic leadership, and professional service.",
+  "intro": "I serve on program committees in artificial intelligence and vehicle security. I previously chaired the Department of Computer Science at Sirjan University of Technology.",
+  "program_committees": [
+    "AAAI 2027",
+    "USENIX VehicleSec 2026–2027",
+    "EAI SmartSP 2026",
+    "USENIX VehicleSec 2025, Poster and Demo Program Committee"
+  ],
   "conference_reviewing": [
-    "IEEE International Conference on Robotics and Automation (ICRA), 2026",
-    "IEEE Intelligent Vehicles Symposium (IV), 2025–2026",
-    "USENIX Symposium on Vehicle Security and Privacy (VehicleSec), 2025–2026",
-    "AAAI Conference on Artificial Intelligence, 2025",
-    "British Machine Vision Conference (BMVC), 2025",
-    "ACM Conference on Computer and Communications Security (CCS), 2024",
-    "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2023"
+    "IEEE ICRA 2026–2027",
+    "ACM SAC 2027, AIRAS track",
+    "AAAI 2026",
+    "IEEE/RSJ IROS 2023 and 2026",
+    "IEEE IV 2025–2026",
+    "BMVC 2025",
+    "ACM CCS 2024, external reviewer"
   ],
   "journal_reviewing": {
-    "verified_reviews": 137,
+    "summary": "150+ completed journal review rounds (2019–2026)",
     "journals": [
+      "IEEE Transactions on Pattern Analysis and Machine Intelligence",
       "IEEE Transactions on Information Forensics and Security",
       "IEEE Transactions on Image Processing",
+      "Pattern Recognition",
+      "IEEE Transactions on Dependable and Secure Computing",
+      "IEEE Transactions on Cybernetics",
+      "IEEE Transactions on Intelligent Vehicles",
       "IEEE Transactions on Circuits and Systems for Video Technology",
       "IEEE Transactions on Multimedia",
       "IEEE Transactions on Automation Science and Engineering",
@@ -33,6 +44,16 @@
   },
   "leadership": [
     {
+      "role": "Technical Program Committee Chair",
+      "institution": "IEEE SoutheastCon",
+      "period": "2028"
+    },
+    {
+      "role": "Poster Judge",
+      "institution": "Clemson Focus on Creative Inquiry (FoCI) Poster Forum",
+      "period": "2026"
+    },
+    {
       "role": "Department Chair, Computer Science",
       "institution": "Sirjan University of Technology",
       "period": "Mar 2020 – Dec 2022"
@@ -44,8 +65,42 @@
     },
     {
       "role": "Academic Chair",
-      "institution": "National Conference of Ideas and Innovation in Business and Information Technology",
+      "institution": "National Conference of Ideas and Innovation in Business and Information Technology (NCIBIT)",
       "period": "2019, 2021, 2022"
+    }
+  ],
+  "awards": [
+    {
+      "year": 2026,
+      "title": "Joint 3rd Place · IEEE Low-Power Computer Vision Challenge (LPCVC)",
+      "detail": "Track 3, AI-Generated Image Detection · Individual submission",
+      "url": "https://lpcv.ai/2026LPCVC/winners/"
+    },
+    {
+      "year": 2026,
+      "title": "Outstanding Student Paper Award · SAE International",
+      "detail": "Co-recipient for “Avoiding the Crash: A Vision-Language Model Evaluation of Critical Traffic Scenarios”",
+      "url": "https://doi.org/10.4271/2025-01-8213"
+    },
+    {
+      "year": 2026,
+      "title": "Selected Participant · NSF CISE Aspiring PI Workshop",
+      "detail": "Greenville, South Carolina"
+    },
+    {
+      "year": 2018,
+      "title": "Ranked 1st among Ph.D. students",
+      "detail": "Bu-Ali Sina University"
+    },
+    {
+      "year": 2014,
+      "title": "Top Student in Education and Research",
+      "detail": "Bu-Ali Sina University"
+    },
+    {
+      "year": 2011,
+      "title": "Ranked 2nd among master’s students",
+      "detail": "Bu-Ali Sina University"
     }
   ],
   "memberships": [

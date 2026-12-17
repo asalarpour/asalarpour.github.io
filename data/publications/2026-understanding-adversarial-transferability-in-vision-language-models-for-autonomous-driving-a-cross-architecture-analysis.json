@@ -9,8 +9,8 @@
   ],
   "year": 2026,
   "venue_short": "SAE",
-  "venue": "SAE Technical Paper 2026-01-0170, WCX SAE World Congress Experience, 2026.",
-  "type": "Conference paper",
+  "venue": "SAE International Journal of Advances and Current Practices in Mobility, vol. 8, no. 6, pp. 2279–2290, 2026.",
+  "type": "Journal article",
   "status": "Published",
   "featured": false,
   "order": 19,
@@ -23,7 +23,7 @@
   "award": "",
   "image": "",
   "links": {
-    "paper": "https://saemobilus.sae.org/papers/understanding-adversarial-transferability-vision-language-models-autonomous-driving-a-cross-architecture-analysis-2026-01-0170",
+    "paper": "https://saemobilus.sae.org/articles/understanding-adversarial-transferability-vision-language-models-autonomous-driving-a-cross-architecture-analysis-2026-01-0170",
     "pdf": "https://arxiv.org/pdf/2604.27414",
     "doi": "https://doi.org/10.4271/2026-01-0170"
   }

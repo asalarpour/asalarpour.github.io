@@ -9,9 +9,9 @@
     "Cigdem Kokenoz",
     "Mert D. Pesé"
   ],
-  "year": 2026,
+  "year": 2027,
   "venue_short": "Springer",
-  "venue": "Artificial Intelligence for Cyberphysical Systems Security and Resilience: Theory and Applications in Smart Environments, Springer, accepted; to appear, 2026.",
+  "venue": "Artificial Intelligence for Cyber-Physical Systems Security and Resilience: Theory and Applications in Smart Environments, Springer, forthcoming in 2027.",
   "type": "Book chapter",
   "status": "Accepted",
   "featured": false,
@@ -19,8 +19,10 @@
   "topics": [
     "Adversarial robustness"
   ],
-  "note": "Accepted book chapter",
+  "note": "",
   "award": "",
   "image": "",
-  "links": {}
+  "links": {
+    "paper": "https://link.springer.com/book/9783032275950"
+  }
 }

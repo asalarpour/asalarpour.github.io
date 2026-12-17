@@ -12,7 +12,7 @@ class ContentTests(unittest.TestCase):
     def setUp(self):
         self.data=list(copy.deepcopy(site.load_data()))
         # Rendering fixtures must not constrain the user's future real content.
-        self.data[0].update(home_publication_limit=6, home_news_limit=4, home_project_limit=2)
+        self.data[0].update(home_publication_limit=6, home_project_limit=2)
         self.data[3]=[{
             "id":"example-project", "title":"Example research project",
             "summary":"A project used only by regression tests.", "featured":True,
@@ -44,6 +44,14 @@ class ContentTests(unittest.TestCase):
         self.assertIn('https://github.com/example/project',site.project_html(p))
     def test_six_selected_papers(self):
         self.assertEqual(self.home().count('class="publication publication-compact"'),6)
+    def test_home_includes_every_news_item_in_reverse_date_order(self):
+        self.data[4] = [
+            dict(date=str(year), label=str(year), kind="Service", text=f"Update {year}")
+            for year in range(2021, 2027)
+        ]
+        html = self.home()
+        positions = [html.index(f"Update {year}") for year in range(2026, 2020, -1)]
+        self.assertEqual(positions, sorted(positions))
     def test_abbreviated_news_link(self):
         pubs={p['id']:p for p in self.data[-1]}
         news=self.data[4][0]

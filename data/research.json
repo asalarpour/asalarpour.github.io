@@ -1,45 +1,36 @@
 {
   "heading": "Research",
-  "statement": "My work sits at the intersection of autonomous systems, computer vision, and trustworthy machine learning. I study how perception fails, how those failures can be measured realistically, and how models can remain useful under attack and uncertainty.",
+  "statement": "How can a vehicle recognize a traffic sign in shadow, or detect a lane when the markings are hard to see? I study how perception models fail under attack and how to make them more reliable within the computing budget of a vehicle.",
   "themes": [
     {
-      "id": "secure-perception",
-      "title": "Secure Autonomous Perception",
-      "description": "Physical and black-box attacks, realistic evaluation, and defenses for camera- and LiDAR-based perception.",
-      "keywords": [
-        "adversarial sensing",
-        "physical attacks",
-        "autonomous vehicles"
+      "id": "vlm-driving",
+      "title": "Robust Vision-Language Models & Test-Time Adaptation",
+      "description": "I study how vision-language models adapt to unfamiliar driving conditions and when that adaptation makes them more vulnerable to attacks.",
+      "publications": [
+        "iclr-tta-under-attack",
+        "meta-vlm-which-metadata-do-vision-language-models-need-to-drive-safely",
+        "gate-reliability-gated-gaussian-evidence-fusion-for-training-free-test-time-adaptation-of-vision-language-mode"
       ]
     },
     {
-      "id": "vlm-driving",
-      "title": "Vision-Language Models for Driving",
-      "description": "Robust multimodal reasoning, traffic-scene understanding, and test-time adaptation for driving systems.",
-      "keywords": [
-        "vision-language models",
-        "multimodal reasoning",
-        "test-time adaptation"
+      "id": "secure-perception",
+      "title": "Adversarial Machine Learning for Autonomous Driving",
+      "description": "I test how shadows, patches, and digital perturbations affect lane detection, traffic sign recognition, and depth estimation.",
+      "publications": [
+        "on-the-vulnerability-of-lane-detectors-to-physical-shadow-attack",
+        "budget-aware-adaptive-adversarial-patches-for-black-box-object-detection",
+        "sasa-sequence-aware-shadow-attacks-via-attention-alignment-for-traffic-sign-recognition",
+        "depth-attack-scientific-reports"
       ]
     },
     {
       "id": "3d-vision",
-      "title": "3D Vision and Point Clouds",
-      "description": "Efficient methods for point-cloud recognition, segmentation, tracking, and geometric representation learning.",
-      "keywords": [
-        "point clouds",
-        "3D perception",
-        "geometric deep learning"
-      ]
-    },
-    {
-      "id": "trustworthy-ml",
-      "title": "Trustworthy Machine Learning",
-      "description": "Reliability under distribution shift, uncertainty-aware deployment, and interpretable failure analysis.",
-      "keywords": [
-        "robustness",
-        "uncertainty",
-        "explainability"
+      "title": "Efficient 3D Vision & Point Cloud Learning",
+      "description": "I develop lightweight models for classifying and segmenting 3D point clouds, using geometric features and knowledge distillation to reduce computation.",
+      "publications": [
+        "relational-feature-distillation-for-lightweight-3d-point-cloud-segmentation",
+        "slnet-a-super-lightweight-geometry-adaptive-network-for-3d-point-cloud-recognition",
+        "point-gn-a-non-parametric-network-using-gaussian-positional-encoding-for-point-cloud-classification"
       ]
     }
   ]

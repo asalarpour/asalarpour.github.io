@@ -1,0 +1,29 @@
+{
+  "id": "depth-attack-scientific-reports",
+  "title": "Digital attack to deceive depth estimation models in autonomous vehicle systems using imperceptible adversarial perturbation",
+  "authors": [
+    "Homayoun Rastegar",
+    "Hassan Khotanlou",
+    "Amir Salarpour"
+  ],
+  "year": 2026,
+  "venue_short": "Scientific Reports",
+  "venue": "Scientific Reports, published online November 25, 2026.",
+  "type": "Journal article",
+  "status": "Published",
+  "featured": false,
+  "order": 8,
+  "topics": [
+    "Depth estimation",
+    "Autonomous driving",
+    "Adversarial robustness"
+  ],
+  "note": "",
+  "award": "",
+  "image": "",
+  "links": {
+    "paper": "https://www.nature.com/articles/s41598-026-82216-z",
+    "pdf": "https://www.nature.com/articles/s41598-026-82216-z.pdf",
+    "doi": "https://doi.org/10.1038/s41598-026-82216-z"
+  }
+}

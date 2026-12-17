@@ -5,7 +5,6 @@
   "language": "en",
   "accent": "Clemson orange",
   "owner": "Amir Salarpour",
-  "home_publication_limit": 6,
-  "home_news_limit": 4,
+  "home_publication_limit": 8,
   "home_project_limit": 2
 }

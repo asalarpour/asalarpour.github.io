@@ -9,11 +9,11 @@
   ],
   "year": 2026,
   "venue_short": "ICRA",
-  "venue": "IEEE International Conference on Robotics and Automation (ICRA), 2026.",
+  "venue": "IEEE International Conference on Robotics and Automation (ICRA), pp. 18101–18108, 2026.",
   "type": "Conference paper",
   "status": "Published",
-  "featured": true,
-  "order": 8,
+  "featured": false,
+  "order": 18,
   "topics": [
     "3D vision"
   ],
@@ -24,6 +24,7 @@
     "paper": "https://arxiv.org/abs/2603.07454",
     "pdf": "https://arxiv.org/pdf/2603.07454",
     "code": "https://github.com/m-saeid/SLNet",
-    "project": "https://m-saeid.github.io/SLNet/"
+    "project": "https://m-saeid.github.io/SLNet/",
+    "doi": "https://doi.org/10.1109/ICRA57385.2026.11697562"
   }
 }

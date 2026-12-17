@@ -9,19 +9,22 @@
   ],
   "year": 2026,
   "venue_short": "ICIP",
-  "venue": "IEEE International Conference on Image Processing (ICIP), 2026.",
+  "venue": "IEEE International Conference on Image Processing (ICIP), pp. 1–6, 2026.",
   "type": "Conference paper",
-  "status": "Accepted",
+  "status": "Published",
   "featured": true,
   "order": 6,
   "topics": [
     "Adversarial robustness"
   ],
-  "note": "Oral presentation",
+  "note": "",
   "award": "",
   "image": "",
   "links": {
     "paper": "https://arxiv.org/abs/2606.18318",
-    "pdf": "https://arxiv.org/pdf/2606.18318"
-  }
+    "pdf": "https://arxiv.org/pdf/2606.18318",
+    "doi": "https://doi.org/10.1109/ICIP61757.2026.11630525",
+    "code": "https://github.com/pedram-mohajer/PatchBandit"
+  },
+  "highlight": "Spotlight · Oral"
 }

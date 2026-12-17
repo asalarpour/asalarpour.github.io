@@ -8,11 +8,11 @@
   ],
   "year": 2026,
   "venue_short": "IROS",
-  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2026.",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 4189–4196, 2026.",
   "type": "Conference paper",
-  "status": "Accepted",
-  "featured": true,
-  "order": 5,
+  "status": "Published",
+  "featured": false,
+  "order": 9,
   "topics": [
     "Vision-language models",
     "Autonomous driving",
@@ -23,6 +23,8 @@
   "image": "",
   "links": {
     "paper": "https://arxiv.org/abs/2608.08815",
-    "pdf": "https://arxiv.org/pdf/2608.08815.pdf"
+    "pdf": "https://arxiv.org/pdf/2608.08815.pdf",
+    "doi": "https://doi.org/10.1109/IROS61738.2026.11776521",
+    "code": "https://github.com/pedram-mohajer/LAMDA"
   }
 }

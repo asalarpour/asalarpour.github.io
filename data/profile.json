@@ -7,7 +7,7 @@
   "lab": "TigerSec Lab",
   "location": "Clemson, South Carolina, USA",
   "tagline": "Secure and trustworthy perception for autonomous systems.",
-  "intro": "I work on secure and trustworthy perception for autonomous systems, with emphasis on adversarial machine learning, vision-language models, and efficient 3D vision.",
+  "intro": "I am a Postdoctoral Research Associate at Clemson University, working on the robustness and efficiency of AI systems for autonomous driving. My research focuses on adversarial robustness and test-time adaptation of vision-language models, physical attacks on autonomous vehicle perception, and efficient 3D vision.",
   "bio": [
     "I am a Postdoctoral Research Associate in the School of Computing at Clemson University and a member of TigerSec Lab, where I work with Prof. Mert D. Pesé on the security, robustness, and trustworthiness of autonomous-vehicle perception systems.",
     "My research spans adversarial sensing, physical-world and black-box attacks, vision-language models for autonomous driving, robust 3D point-cloud perception, and dependable multimodal reasoning.",

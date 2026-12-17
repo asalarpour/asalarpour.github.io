@@ -54,6 +54,8 @@ def type_key(value: str) -> str:
         return "book"
     if "online" in value:
         return "online"
+    if "report" in value:
+        return "report"
     return "conference"
 
 
@@ -129,7 +131,7 @@ def validate(
         if image and image.startswith("/") and not (ROOT / image.lstrip("/")).exists():
             errors.append(f"publication '{pid}' image does not exist: {image}")
 
-    for field in ("home_publication_limit", "home_news_limit", "home_project_limit"):
+    for field in ("home_publication_limit", "home_project_limit"):
         value = site.get(field, 4)
         if type(value) is not int or value < 0:
             errors.append(f"site.json '{field}' must be a nonnegative integer")
@@ -148,6 +150,8 @@ def validate(
             if url and not is_valid_link(url):
                 errors.append(f"project '{pid}' has an invalid URL: {url}")
     for item in news:
+        if item.get("url") and not is_valid_link(item["url"]):
+            errors.append(f"news item has an invalid URL: {item['url']}")
         if item.get("publication") and item["publication"] not in pub_ids:
             errors.append(f"news item references unknown publication: {item['publication']}")
         for pid in item.get("publications", []):
@@ -158,6 +162,10 @@ def validate(
 
     if not research.get("themes"):
         errors.append("research.json must contain themes")
+    for theme in research.get("themes", []):
+        for pid in theme.get("publications", []):
+            if pid not in pub_ids:
+                errors.append(f"research theme '{theme['id']}' references unknown publication: {pid}")
     if not teaching.get("current"):
         errors.append("teaching.json must contain current courses")
     if not service.get("conference_reviewing"):
@@ -200,12 +208,17 @@ def best_publication_url(pub: dict[str, Any]) -> str:
     return links.get("paper") or links.get("doi") or links.get("pdf") or links.get("project") or ""
 
 
-def render_author_list(authors: list[str]) -> str:
+def render_author_list(authors: list[str], equal_first: bool = False) -> str:
     rendered = []
-    for author in authors:
+    for i, author in enumerate(authors):
         name = esc(author)
-        rendered.append(f"<strong>{name}</strong>" if author.strip() == "Amir Salarpour" else name)
-    return ", ".join(rendered)
+        if author.strip() == "Amir Salarpour":
+            name = f"<strong>{name}</strong>"
+        if equal_first and i < 2:
+            name += "<sup>*</sup>"
+        rendered.append(name)
+    credit = ' <span class="equal-credit">* Equal contribution</span>' if equal_first else ""
+    return ", ".join(rendered) + credit
 
 
 def render_profile_links(profile: dict[str, Any], *, footer: bool = False) -> str:
@@ -426,23 +439,27 @@ def publication_html(pub: dict[str, Any], *, compact: bool = False) -> str:
     status_html = f'<span class="pub-dot">{esc(status)}</span>' if status == "Accepted" else ""
     award = pub.get("award", "")
     award_html = f'<div class="pub-award">{icon("award")}<span>{esc(award)}</span></div>' if award else ""
+    highlight = pub.get("highlight", "")
+    highlight_html = f' <span class="pub-highlight">{esc(highlight)}</span>' if highlight else ""
+    note = pub.get("note", "")
+    note_html = f'<p class="pub-note">{esc(note)}</p>' if note else ""
     topics = "" if compact else "".join(f'<span class="topic">{esc(topic)}</span>' for topic in pub.get("topics", []))
     topics_html = f'<div class="topic-list" aria-label="Topics">{topics}</div>' if topics else ""
     links_html = publication_links_html(pub)
-    search_text = " ".join([pub["title"], " ".join(pub["authors"]), pub["venue"], " ".join(pub.get("topics", []))])
+    search_text = " ".join([pub["title"], " ".join(pub["authors"]), pub["venue_short"], pub["venue"], highlight, award, note, " ".join(pub.get("topics", []))])
     data_attrs = (
         f' data-publication data-year="{pub["year"]}" data-type="{type_key(pub["type"])}"'
         f' data-search="{esc(search_text)}"'
     )
     return f"""
-<article class="{' '.join(classes)}"{data_attrs}>
+<article id="pub-{esc(pub['id'])}" class="{' '.join(classes)}"{data_attrs}>
   {image_html}
   <div class="publication-body">
     <div class="pub-meta"><span class="venue-badge">{esc(pub['venue_short'])}</span><span>{pub['year']}</span><span class="pub-dot">{esc(pub['type'])}</span>{status_html}</div>
-    <h3>{title_html}</h3>
-    <p class="pub-authors">{render_author_list(pub['authors'])}</p>
+    <h3>{title_html}{highlight_html}</h3>
+    <p class="pub-authors">{render_author_list(pub['authors'], pub.get('equal_first', False))}</p>
     <p class="pub-venue">{esc(pub['venue'])}</p>
-    {award_html}{topics_html}{links_html}
+    {note_html}{award_html}{topics_html}{links_html}
   </div>
 </article>"""
 
@@ -451,7 +468,8 @@ def project_html(project: dict[str, Any]) -> str:
     topics = " · ".join(project.get("topics", []))
     facts = "".join(
         f"<div><dt>{label}</dt><dd>{esc(project.get(key, ''))}</dd></div>"
-        for key, label in (("period", "Period"), ("sponsor", "Sponsor"), ("role", "Role"))
+        for key, label in (("period", "Period"), ("sponsor", "Sponsor"), ("role", "Role"),
+                           ("total_value", "Total project value"), ("clemson_share", "Clemson share"))
         if project.get(key)
     )
     raw_links = project.get("links", [])
@@ -472,79 +490,49 @@ def project_html(project: dict[str, Any]) -> str:
 </article>"""
 
 
-def render_news_item(item: dict[str, Any], pub_by_id: dict[str, dict[str, Any]]) -> str:
+def news_papers(papers: list[dict[str, Any]]) -> str:
+    entries = []
+    for paper in papers:
+        title = esc(paper["title"])
+        href = best_publication_url(paper)
+        if href:
+            title = f'<a href="{esc(href)}"{link_attrs(href)}>{title}</a>'
+        entries.append(f"<li>{title}</li>")
+    return f'<ul class="clean-list news-papers">{"".join(entries)}</ul>'
+
+
+def render_news_item(item: dict[str, Any], pub_by_id: dict[str, dict[str, Any]], *, compact: bool = False) -> str:
     text = esc(item["text"])
     related = ""
     venue_label = ""
-
-    if item.get("publication"):
-        pub = pub_by_id[item["publication"]]
-
-        venue_short = pub.get("venue_short", "").strip()
-        year = pub.get("year", "")
-        if venue_short:
-            venue_label = f"{venue_short} {year}".strip()
-
-        title = pub["title"]
-        href = best_publication_url(pub)
-        link_text = item.get("link_text", title)
-
-        if href and link_text in item["text"]:
-            linked = (
-                f'<a href="{esc(href)}"{link_attrs(href)}>'
-                f'{esc(link_text)}</a>'
-            )
-            text = text.replace(esc(link_text), linked, 1)
-
-        elif href:
-            related = (
-                f'<p class="news-related">'
-                f'<a href="{esc(href)}"{link_attrs(href)}>Paper</a>'
-                f'</p>'
-            )
-
+    pub = pub_by_id.get(item.get("publication"))
+    if pub:
+        venue_label = f"{pub['venue_short']} {pub['year']}"
+    href = item.get("url") or (best_publication_url(pub) if pub else "")
+    anchor = ""
     if item.get("publications"):
-        pubs = [pub_by_id[pid] for pid in item["publications"]]
+        papers = [pub_by_id[pid] for pid in item["publications"]]
+        venues = {f"{p['venue_short']} {p['year']}" for p in papers}
+        if len(venues) == 1:
+            venue_label = venues.pop()
+        group_id = item.get("id") or f"papers-{papers[0]['id']}"
+        if compact:
+            href = f"/news/#{group_id}"
+        else:
+            anchor = f' id="{esc(group_id)}"'
+            related = news_papers(papers)
 
-        venue_names = {
-            pub.get("venue_short", "").strip()
-            for pub in pubs
-            if pub.get("venue_short")
-        }
+    link_text = item.get("link_text") or (pub["title"] if pub else "")
+    if href:
+        if link_text and link_text in item["text"]:
+            before, _, after = item["text"].partition(link_text)
+            text = (f'{esc(before)}<a href="{esc(href)}"{link_attrs(href)}>'
+                    f'{esc(link_text)}</a>{esc(after)}')
+        else:
+            label = "Paper" if pub else "Details"
+            related = f'<p class="news-related"><a href="{esc(href)}"{link_attrs(href)}>{label}</a></p>'
 
-        years = {
-            pub.get("year")
-            for pub in pubs
-            if pub.get("year")
-        }
-
-        if len(venue_names) == 1:
-            venue_name = next(iter(venue_names))
-            venue_year = next(iter(years)) if len(years) == 1 else ""
-            venue_label = f"{venue_name} {venue_year}".strip()
-
-        entries = []
-
-        for pub in pubs:
-            href = best_publication_url(pub)
-            title = esc(pub["title"])
-
-            if href:
-                title_html = (
-                    f'<a href="{esc(href)}"{link_attrs(href)}>'
-                    f'{title}</a>'
-                )
-            else:
-                title_html = title
-
-            entries.append(f"<li>{title_html}</li>")
-
-        related = (
-            f'<ul class="clean-list news-papers">'
-            f'{"".join(entries)}'
-            f'</ul>'
-        )
-
+    venue_label = item.get("heading") or venue_label
     venue_html = (
         f'<div class="news-venue">{esc(venue_label)}</div>'
         if venue_label
@@ -552,7 +540,7 @@ def render_news_item(item: dict[str, Any], pub_by_id: dict[str, dict[str, Any]])
     )
 
     return f"""
-<article class="news-item">
+<article class="news-item"{anchor}>
   <time class="news-date" datetime="{esc(item['date'])}">
     {esc(item['label'])}
   </time>
@@ -564,6 +552,12 @@ def render_news_item(item: dict[str, Any], pub_by_id: dict[str, dict[str, Any]])
     <div class="news-kind">{esc(item['kind'])}</div>
   </div>
 </article>"""
+
+
+def news_list(news: list[dict[str, Any]], publications: list[dict[str, Any]], *, compact: bool = False) -> str:
+    by_id = {pub["id"]: pub for pub in publications}
+    ordered = sorted(news, key=lambda item: item["date"], reverse=True)
+    return "".join(render_news_item(item, by_id, compact=compact) for item in ordered)
 
 
 def page_hero(title: str, lead: str, eyebrow: str = "") -> str:
@@ -579,7 +573,6 @@ def page_hero(title: str, lead: str, eyebrow: str = "") -> str:
 
 def home_page(site: dict[str, Any], profile: dict[str, Any], research: dict[str, Any], projects: list[dict[str, Any]], news: list[dict[str, Any]], publications: list[dict[str, Any]]) -> str:
     featured = sorted([p for p in publications if p.get("featured")], key=lambda p: (-p["year"], p.get("order", 999)))[:site.get("home_publication_limit", 6)]
-    pub_by_id = {p["id"]: p for p in publications}
     theme_cards = "".join(
         f"""
 <article class="focus-item">
@@ -589,13 +582,13 @@ def home_page(site: dict[str, Any], profile: dict[str, Any], research: dict[str,
         for theme in research["themes"]
     )
     pub_items = "".join(publication_html(pub, compact=True) for pub in featured)
-    news_items = "".join(render_news_item(item, pub_by_id) for item in sorted(news, key=lambda n: n["date"], reverse=True)[:site.get("home_news_limit", 4)])
+    news_items = news_list(news, publications, compact=True)
     featured_projects = [p for p in projects if p.get("featured", False)][:site.get("home_project_limit", 2)]
     projects_section = ""
     if featured_projects:
         projects_section = f'''<section class="section section-soft" id="projects">
     <div class="container">
-      <div class="section-heading"><div><h2>Selected projects</h2></div>{text_link('/research/#projects', 'All projects')}</div>
+      <div class="section-heading"><div><h2>Research funding</h2></div>{text_link('/research/#projects', 'All projects')}</div>
       {"".join(project_html(p) for p in featured_projects)}
     </div>
   </section>'''
@@ -623,8 +616,7 @@ def home_page(site: dict[str, Any], profile: dict[str, Any], research: dict[str,
   <section class="section" id="news">
     <div class="container">
       <div class="section-heading">
-        <div><h2>Recent news</h2></div>
-        {text_link('/news/', 'All news')}
+        <div><h2>News</h2></div>
       </div>
       <div class="news-list home-news">{news_items}</div>
     </div>
@@ -664,12 +656,22 @@ def home_page(site: dict[str, Any], profile: dict[str, Any], research: dict[str,
         preload_profile=True,
     )
 
-def research_page(site: dict[str, Any], profile: dict[str, Any], research: dict[str, Any], projects: list[dict[str, Any]]) -> str:
+def research_page(site: dict[str, Any], profile: dict[str, Any], research: dict[str, Any], projects: list[dict[str, Any]], publications: list[dict[str, Any]]) -> str:
+    by_id = {pub["id"]: pub for pub in publications}
+
+    def paper_links(theme: dict[str, Any]) -> str:
+        links = []
+        for pid in theme.get("publications", []):
+            pub = by_id[pid]
+            label = f"{pub['venue_short']} {pub['year']}"
+            links.append(f'<a href="/publications/#pub-{esc(pid)}" title="{esc(pub["title"])}">{esc(label)}</a>')
+        return " · ".join(links) or esc(" · ".join(theme.get("keywords", [])))
+
     cards = "".join(
         f"""
 <article class="theme-card" id="{esc(theme['id'])}">
   <span class="theme-number">0{i}</span><h3>{esc(theme['title'])}</h3><p>{esc(theme['description'])}</p>
-  <div class="keyword-line">{esc(' · '.join(theme['keywords']))}</div>
+  <div class="keyword-line">{paper_links(theme)}</div>
 </article>"""
         for i, theme in enumerate(research["themes"], 1)
     )
@@ -685,7 +687,7 @@ def research_page(site: dict[str, Any], profile: dict[str, Any], research: dict[
         <div class="prose"><h2>Overview</h2>{bios}</div>
         <div class="theme-grid">{cards}</div>
         <section id="projects" class="section" style="padding-bottom:0">
-          <div class="section-heading"><div><p class="eyebrow">Projects</p><h2>Active research</h2></div></div>
+          <div class="section-heading"><div><p class="eyebrow">Projects</p><h2>Research funding</h2></div></div>
           {projects_html}
         </section>
       </div>
@@ -713,7 +715,7 @@ def publications_page(site: dict[str, Any], profile: dict[str, Any], publication
     <div class="container">
       <form class="filters" data-publication-filters role="search" aria-label="Filter publications">
         <div class="field"><label for="pub-search">Search</label><input id="pub-search" type="search" name="q" placeholder="Title, author, venue, or topic"></div>
-        <div class="field"><label for="pub-type">Type</label><select id="pub-type" name="type"><option value="all">All types</option><option value="conference">Conference papers</option><option value="journal">Journal articles</option><option value="workshop">Workshop papers</option><option value="book">Book chapters</option><option value="preprint">Preprints</option><option value="online">Online articles</option></select></div>
+        <div class="field"><label for="pub-type">Type</label><select id="pub-type" name="type"><option value="all">All types</option><option value="conference">Conference papers</option><option value="journal">Journal articles</option><option value="workshop">Workshop papers</option><option value="book">Book chapters</option><option value="preprint">Preprints</option><option value="report">Technical reports</option><option value="online">Online articles</option></select></div>
         <div class="field"><label for="pub-year">Year</label><select id="pub-year" name="year"><option value="all">All years</option>{years}</select></div>
         <button class="filter-reset" type="button" data-filter-reset>Reset</button>
       </form>
@@ -735,50 +737,91 @@ def teaching_page(site: dict[str, Any], profile: dict[str, Any], teaching: dict[
     grad = "".join(f"<li>{esc(x)}</li>" for x in teaching["prior"]["graduate"])
     under = "".join(f"<li>{esc(x)}</li>" for x in teaching["prior"]["undergraduate"])
     areas = "".join(f"<li>{esc(x)}</li>" for x in teaching["areas"])
+    doctoral = teaching["doctoral_teaching"]
+    mentors = "".join(
+        f'<article class="course-card"><div class="course-code">{esc(item["period"])}</div>'
+        f'<div><h3>{esc(item["title"])}</h3><p>{esc(item["institution"])}</p>'
+        f'<p>{esc(item["summary"])}</p></div></article>'
+        for item in teaching["mentoring"]
+    )
     body = f"""
 <main id="main-content">
-  {page_hero('Teaching', teaching['intro'], 'Teaching and mentoring')}
+  {page_hero('Teaching & Mentoring', teaching['intro'])}
   <section class="page-content"><div class="container">
-    <div class="section-heading"><div><p class="eyebrow">Clemson University</p><h2>Courses taught</h2></div></div>
+    <div class="section-heading"><div><p class="eyebrow">Clemson University</p><h2>Courses taught</h2>
+      <p>{esc(teaching['course_summary'])}</p></div></div>
     <div class="course-list">{current}</div>
   </div></section>
-  <section class="section section-soft"><div class="container">
-    <div class="section-heading"><div><p class="eyebrow">Prior teaching</p><h2>{esc(teaching['prior']['institution'])}</h2><p>{esc(teaching['prior']['role'])}</p></div></div>
+  <section id="mentoring" class="section section-soft"><div class="container">
+    <div class="section-heading"><div><h2>Mentoring &amp; supervision</h2></div></div>
+    <div class="course-list">{mentors}</div>
+  </div></section>
+  <section class="section"><div class="container">
+    <div class="section-heading"><div><p class="eyebrow">Prior teaching</p><h2>{esc(teaching['prior']['institution'])}</h2>
+      <p>{esc(teaching['prior']['role'])}</p><p>{esc(teaching['prior']['summary'])}</p></div></div>
     <div class="two-column-list"><div class="list-block"><h3>Graduate courses</h3><ul class="clean-list">{grad}</ul></div><div class="list-block"><h3>Undergraduate courses</h3><ul class="clean-list">{under}</ul></div></div>
+  </div></section>
+  <section class="section section-soft"><div class="container">
+    <div class="section-heading"><div><h2>{esc(doctoral['institution'])}</h2>
+      <p>{esc(doctoral['role'])}</p><p>{esc(doctoral['summary'])}</p></div></div>
   </div></section>
   <section class="section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Teaching areas</p><h2>Subjects</h2></div></div><div class="list-block"><ul class="clean-list">{areas}</ul></div></div></section>
 </main>"""
-    return page_shell(site=site, profile=profile, title="Teaching", description=teaching["intro"], path="/teaching/", active="teaching", body=body)
+    return page_shell(site=site, profile=profile, title="Teaching & Mentoring", description=teaching["intro"], path="/teaching/", active="teaching", body=body)
 
 
 def service_page(site: dict[str, Any], profile: dict[str, Any], service: dict[str, Any]) -> str:
-    conference_items = "".join(f'<div class="service-row"><div class="service-label">Reviewing</div><div><h3>{esc(item)}</h3></div></div>' for item in service["conference_reviewing"])
-    journals = "".join(f"<li>{esc(j)}</li>" for j in service["journal_reviewing"]["journals"])
+    def item_list(items: list[str]) -> str:
+        return '<ul class="clean-list">' + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>"
+
+    journals = service["journal_reviewing"]["journals"]
+    midpoint = (len(journals) + 1) // 2
     leadership = "".join(f'<article class="leadership-row"><div class="service-label">{esc(x["period"])}</div><div><h3>{esc(x["role"])}</h3><p>{esc(x["institution"])}</p></div></article>' for x in service["leadership"])
-    memberships = "".join(f"<li>{esc(m)}</li>" for m in service["memberships"])
+    awards = []
+    for award in service["awards"]:
+        detail = esc(award["detail"])
+        url = award.get("url")
+        if url and is_valid_link(url):
+            detail = f'<a href="{esc(url)}"{link_attrs(url)}>{detail}</a>'
+        awards.append(
+            f'<article class="service-row"><div class="service-label">{esc(award["year"])}</div>'
+            f'<div><h3>{esc(award["title"])}</h3><p>{detail}</p></div></article>'
+        )
     body = f"""
 <main id="main-content">
-  {page_hero('Service', service['intro'], 'Academic service')}
-  <section class="page-content"><div class="container">
-    <div class="section-heading"><div><p class="eyebrow">Program committees</p><h2>Conference reviewing</h2></div></div>
-    <div class="service-list">{conference_items}</div>
+  {page_hero('Service & Leadership', service['intro'])}
+  <section id="leadership" class="page-content"><div class="container">
+    <div class="section-heading"><div><h2>Conference and university roles</h2></div></div>
+    <div class="leadership-list">{leadership}</div>
+  </div></section>
+  <section id="awards" class="section section-soft"><div class="container">
+    <div class="section-heading"><div><h2>Honors &amp; Awards</h2></div></div>
+    <div class="service-list">{''.join(awards)}</div>
+  </div></section>
+  <section class="section"><div class="container">
+    <div class="section-heading"><div><h2>Conference service</h2></div></div>
+    <div class="two-column-list">
+      <div class="list-block"><h3>Program committees</h3>{item_list(service['program_committees'])}</div>
+      <div class="list-block"><h3>Conference reviewing</h3>{item_list(service['conference_reviewing'])}</div>
+    </div>
   </div></section>
   <section class="section section-soft"><div class="container">
-    <div class="section-heading"><div><p class="eyebrow">Peer review</p><h2>Journal reviewing</h2><p>{service['journal_reviewing']['verified_reviews']} verified reviews across leading venues in security, vision, intelligent systems, and signal processing.</p></div></div>
-    <div class="list-block"><ul class="clean-list">{journals}</ul></div>
+    <div class="section-heading"><div><h2>Journal peer review</h2><p>{esc(service['journal_reviewing']['summary'])}</p></div></div>
+    <div class="two-column-list list-block">{item_list(journals[:midpoint])}{item_list(journals[midpoint:])}</div>
   </div></section>
-  <section class="section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Leadership</p><h2>Academic roles</h2></div></div><div class="leadership-list">{leadership}</div></div></section>
-  <section class="section section-soft"><div class="container"><div class="section-heading"><div><p class="eyebrow">Professional community</p><h2>Memberships</h2></div></div><div class="list-block"><ul class="clean-list">{memberships}</ul></div></div></section>
+  <section class="section"><div class="container">
+    <div class="section-heading"><div><h2>Professional memberships</h2></div></div>
+    <div class="list-block">{item_list(service['memberships'])}</div>
+  </div></section>
 </main>"""
-    return page_shell(site=site, profile=profile, title="Service", description=service["intro"], path="/service/", active="service", body=body)
+    return page_shell(site=site, profile=profile, title="Service & Leadership", description=service["intro"], path="/service/", active="service", body=body)
 
 
 def news_page(site: dict[str, Any], profile: dict[str, Any], news: list[dict[str, Any]], publications: list[dict[str, Any]]) -> str:
-    pub_by_id = {p["id"]: p for p in publications}
-    items = "".join(render_news_item(item, pub_by_id) for item in sorted(news, key=lambda n: n["date"], reverse=True))
+    items = news_list(news, publications)
     body = f"""
 <main id="main-content">
-  {page_hero('News', 'Selected publication, award, and project updates.', 'Recent updates')}
+  {page_hero('News', 'Publications, awards, academic service, and research projects.', 'Recent updates')}
   <section class="page-content"><div class="container reading-width"><div class="news-list">{items}</div></div></section>
 </main>"""
     return page_shell(site=site, profile=profile, title="News", description="Recent publication, award, and project news from Amir Salarpour.", path="/news/", active="news", body=body)
@@ -817,7 +860,7 @@ def build(output: Path) -> None:
 
     pages = {
         "index.html": home_page(site, profile, research, projects, news, publications),
-        "research/index.html": research_page(site, profile, research, projects),
+        "research/index.html": research_page(site, profile, research, projects, publications),
         "publications/index.html": publications_page(site, profile, publications),
         "teaching/index.html": teaching_page(site, profile, teaching),
         "service/index.html": service_page(site, profile, service),

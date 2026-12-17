@@ -18,13 +18,15 @@
     "Autonomous driving",
     "3D vision"
   ],
-  "note": "Oral presentation",
+  "note": "",
   "award": "",
   "image": "/assets/images/publications/npnet-iv-2026.webp",
   "links": {
     "paper": "https://arxiv.org/abs/2602.00542",
     "pdf": "https://arxiv.org/pdf/2602.00542",
     "code": "https://github.com/m-saeid/NPNet",
-    "project": "https://m-saeid.github.io/NPNet/"
-  }
+    "project": "https://m-saeid.github.io/NPNet/",
+    "doi": "https://doi.org/10.1109/IV66570.2026.11624128"
+  },
+  "highlight": "Oral presentation"
 }

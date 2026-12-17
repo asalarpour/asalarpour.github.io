@@ -1,5 +1,6 @@
 {
-  "intro": "My teaching connects core computer-science concepts with the security and reliability challenges of modern intelligent systems.",
+  "intro": "At Clemson, I teach computer security and mentor students who study how attacks affect the way autonomous vehicles perceive their surroundings.",
+  "course_summary": "I designed the syllabi and assessments, taught all lectures, developed hands-on labs, and supervised final projects. I also coordinated teaching assistants and graders.",
   "current": [
     {
       "course": "CPSC 4200/6200",
@@ -18,7 +19,8 @@
   ],
   "prior": {
     "institution": "Sirjan University of Technology",
-    "role": "Assistant Professor, 2018–2022",
+    "role": "Assistant Professor of Computer Science · Sep 2018 – Dec 2022",
+    "summary": "I introduced project-based assessment in my artificial intelligence and machine learning courses.",
     "graduate": [
       "Machine Learning",
       "Deep Learning",
@@ -28,13 +30,51 @@
     ],
     "undergraduate": [
       "Advanced Programming",
-      "Algorithms",
+      "Algorithm Design",
       "Artificial Intelligence",
       "Machine Learning",
+      "Computational Intelligence",
       "Internet Engineering",
       "Software Engineering"
     ]
   },
+  "doctoral_teaching": {
+    "institution": "Bu-Ali Sina University",
+    "role": "Instructor of Record and Teaching Assistant · 2012–2018",
+    "summary": "During my Ph.D., I taught undergraduate and graduate courses, designed assignments and exams, and led recitations and labs. As head teaching assistant, I coordinated the teaching team."
+  },
+  "mentoring": [
+    {
+      "institution": "Clemson University",
+      "period": "2024–present",
+      "title": "Ph.D. co-advising and mentoring",
+      "summary": "My joint work with doctoral students includes studies of test-time adaptation under attack (ICLR 2027), the metadata that vision-language models need for driving (Meta-VLM, WACV 2027) and training-free adaptation (GATE, BMVC 2026)."
+    },
+    {
+      "institution": "Clemson University",
+      "period": "2025–present",
+      "title": "Visiting master’s researchers",
+      "summary": "I mentor visiting students from Germany on generating driving scenarios with language models, vision-language-action models and secure collaborative perception."
+    },
+    {
+      "institution": "Clemson University",
+      "period": "2024–present",
+      "title": "Creative Inquiry",
+      "summary": "I mentor one to three undergraduates each semester. In 2026, their research led to a CVPR workshop paper and a poster at Clemson’s Focus on Creative Inquiry forum."
+    },
+    {
+      "institution": "Clemson University",
+      "period": "2024–2026",
+      "title": "Summer research and internships",
+      "summary": "I mentored one EUREKA! Honors Summer Research student in 2024 and co-mentored three SPRI/GSSM interns, one in 2025 and two in 2026."
+    },
+    {
+      "institution": "Sirjan University of Technology",
+      "period": "2018–2023",
+      "title": "Theses and capstone projects",
+      "summary": "I supervised 6 master’s theses and more than 30 undergraduate capstone projects. I also co-advised one Ph.D. student in 2022–2023. A former master’s student, Mohammad Saeid, led three of our papers on efficient 3D point cloud learning (NeurIPS, ICRA and IEEE IV 2026)."
+    }
+  ],
   "areas": [
     "Computer and network security",
     "Machine learning and deep learning",

@@ -4,8 +4,8 @@
   "authors": [
     "David Fernandez",
     "Pedram MohajerAnsari",
-    "Cigdem Kokenoz",
     "Amir Salarpour",
+    "Cigdem Kokenoz",
     "Bing Li",
     "Mert D. Pesé"
   ],
@@ -14,8 +14,8 @@
   "venue": "56th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN), pp. 718–731, 2026.",
   "type": "Conference paper",
   "status": "Published",
-  "featured": true,
-  "order": 7,
+  "featured": false,
+  "order": 16,
   "topics": [
     "Autonomous driving",
     "Adversarial robustness",

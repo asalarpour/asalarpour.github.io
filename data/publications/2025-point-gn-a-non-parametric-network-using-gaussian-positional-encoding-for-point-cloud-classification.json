@@ -11,7 +11,7 @@
   "type": "Conference paper",
   "status": "Published",
   "featured": true,
-  "order": 9,
+  "order": 8,
   "topics": [
     "3D vision"
   ],
@@ -22,6 +22,8 @@
     "paper": "https://doi.org/10.1109/WACV61041.2025.00344",
     "pdf": "https://openaccess.thecvf.com/content/WACV2025/papers/Mohammadi_Point-GN_A_Non-Parametric_Network_using_Gaussian_Positional_Encoding_for_Point_WACV_2025_paper.pdf",
     "code": "https://github.com/asalarpour/Point_GN",
-    "bibtex": "/assets/files/point-gn-wacv-2025.bib"
-  }
+    "bibtex": "/assets/files/point-gn-wacv-2025.bib",
+    "doi": "https://doi.org/10.1109/WACV61041.2025.00344"
+  },
+  "equal_first": true
 }

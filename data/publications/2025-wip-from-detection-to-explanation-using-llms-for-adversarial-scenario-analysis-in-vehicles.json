@@ -12,7 +12,7 @@
   "year": 2025,
   "venue_short": "VehicleSec",
   "venue": "3rd USENIX Symposium on Vehicle Security and Privacy (VehicleSec 25), pp. 315–324, 2025.",
-  "type": "Workshop paper",
+  "type": "Conference paper",
   "status": "Published",
   "featured": false,
   "order": 25,
@@ -27,5 +27,6 @@
     "paper": "https://www.usenix.org/conference/vehiclesec25/presentation/fernandez",
     "pdf": "https://www.usenix.org/system/files/vehiclesec25-fernandez.pdf",
     "code": "https://github.com/tigerseclab/VehicleSec25_LLM_Reasoning"
-  }
+  },
+  "highlight": "Work in progress"
 }

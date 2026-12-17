@@ -1,0 +1,28 @@
+{
+  "id": "iclr-tta-under-attack",
+  "title": "Benchmarking Test-Time Adaptation under Attack in Vision-Language Models",
+  "authors": [
+    "Amir Salarpour",
+    "Pedram MohajerAnsari",
+    "Sima Ranjbari",
+    "Mert D. Pesé"
+  ],
+  "year": 2027,
+  "venue_short": "ICLR",
+  "venue": "International Conference on Learning Representations (ICLR), 2027.",
+  "type": "Conference paper",
+  "status": "Accepted",
+  "featured": true,
+  "order": 1,
+  "topics": [
+    "Vision-language models",
+    "Test-time adaptation",
+    "Adversarial robustness"
+  ],
+  "note": "",
+  "award": "",
+  "image": "",
+  "links": {
+    "paper": "https://openreview.net/forum?id=kYG2bagDWJ"
+  }
+}

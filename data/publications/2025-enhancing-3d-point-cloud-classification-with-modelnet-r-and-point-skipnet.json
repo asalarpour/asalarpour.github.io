@@ -10,13 +10,13 @@
   "venue_short": "IPRIA",
   "venue": "7th International Conference on Pattern Recognition and Image Analysis (IPRIA), 2025.",
   "type": "Conference paper",
-  "status": "Published",
+  "status": "Accepted",
   "featured": false,
   "order": 23,
   "topics": [
     "3D vision"
   ],
-  "note": "Oral presentation",
+  "note": "",
   "award": "",
   "image": "/assets/images/publications/modelnet-r-ipria-2025.webp",
   "links": {
@@ -24,5 +24,6 @@
     "pdf": "https://arxiv.org/pdf/2509.05198",
     "code": "https://github.com/m-saeid/ModeNetR_PointSkipNet",
     "project": "https://m-saeid.github.io/ModeNetR_PointSkipNet/"
-  }
+  },
+  "highlight": "Oral presentation"
 }

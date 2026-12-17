@@ -1,68 +1,122 @@
 [
   {
+    "date": "2026-12-17",
+    "label": "Dec 2026",
+    "kind": "Publication",
+    "text": "Our paper on test-time adaptation under attack in vision-language models was accepted.",
+    "publication": "iclr-tta-under-attack",
+    "link_text": "test-time adaptation under attack in vision-language models"
+  },
+  {
+    "date": "2026-12-05",
+    "label": "Dec 2026",
+    "kind": "Service",
+    "heading": "IEEE SoutheastCon 2028",
+    "text": "I was appointed Technical Program Committee Chair on December 5.",
+    "link_text": "Technical Program Committee Chair",
+    "url": "/service/#leadership"
+  },
+  {
+    "date": "2026-11-25",
+    "label": "Nov 2026",
+    "kind": "Publication",
+    "text": "Our study of attacks on depth estimation in autonomous vehicles was published.",
+    "publication": "depth-attack-scientific-reports",
+    "link_text": "attacks on depth estimation in autonomous vehicles",
+    "heading": "Scientific Reports"
+  },
+  {
+    "date": "2026-10-13",
+    "label": "Oct 2026",
+    "kind": "Publication",
+    "text": "Our paper on adversarial patches was selected for a Spotlight oral presentation.",
+    "publication": "budget-aware-adaptive-adversarial-patches-for-black-box-object-detection",
+    "link_text": "adversarial patches"
+  },
+  {
     "date": "2026-09-24",
     "label": "Sep 2026",
     "kind": "Publication",
-    "text": "Relational Feature Distillation for Lightweight 3D Point Cloud Segmentation was accepted to NeurIPS 2026.",
+    "text": "Our paper on 3D point cloud segmentation was accepted as a main-track poster.",
     "publication": "relational-feature-distillation-for-lightweight-3d-point-cloud-segmentation",
-    "link_text": "Relational Feature Distillation for Lightweight 3D Point Cloud Segmentation"
+    "link_text": "3D point cloud segmentation"
   },
   {
     "date": "2026-09-08",
     "label": "Sep 2026",
     "kind": "Publication",
-    "text": "On the Vulnerability of Lane Detectors to Physical Shadow Attack was accepted to ACSAC 2026.",
+    "text": "Our paper on physical shadow attacks against lane detectors was accepted.",
     "publication": "on-the-vulnerability-of-lane-detectors-to-physical-shadow-attack",
-    "link_text": "On the Vulnerability of Lane Detectors to Physical Shadow Attack"
+    "link_text": "physical shadow attacks against lane detectors"
   },
   {
     "date": "2026-08-07",
     "label": "Aug 2026",
     "kind": "Publication",
-    "text": "GATE was accepted to BMVC 2026.",
+    "text": "GATE, our paper on training-free VLM adaptation, was accepted.",
     "publication": "gate-reliability-gated-gaussian-evidence-fusion-for-training-free-test-time-adaptation-of-vision-language-mode",
     "link_text": "GATE"
+  },
+  {
+    "date": "2026-08",
+    "label": "Aug 2026",
+    "kind": "Publication",
+    "text": "Meta-VLM was accepted in Round 1 and selected for an oral presentation.",
+    "publication": "meta-vlm-which-metadata-do-vision-language-models-need-to-drive-safely",
+    "link_text": "Meta-VLM"
   },
   {
     "date": "2026-06-17",
     "label": "Jun 2026",
     "kind": "Publication",
-    "text": "Distilling Vision-Language Models for Robust Traffic Sign Perception in Autonomous Vehicles was accepted to IROS 2026.",
+    "text": "Our paper on VLM distillation for traffic sign recognition was accepted.",
     "publication": "distilling-vision-language-models-for-robust-traffic-sign-perception-in-autonomous-vehicles",
-    "link_text": "Distilling Vision-Language Models for Robust Traffic Sign Perception in Autonomous Vehicles"
+    "link_text": "VLM distillation for traffic sign recognition"
+  },
+  {
+    "date": "2026-05-15",
+    "label": "May 2026",
+    "kind": "Award",
+    "heading": "IEEE LPCVC 2026",
+    "text": "My entry for AI-generated image detection tied for third place in Track 3.",
+    "url": "https://lpcv.ai/2026LPCVC/winners/",
+    "link_text": "third place in Track 3"
   },
   {
     "date": "2026-05-01",
     "label": "May 2026",
     "kind": "Publication",
-    "text": "Budget-Aware Adaptive Adversarial Patches for Black-Box Object Detection was accepted to IEEE ICIP 2026.",
+    "text": "Our paper on budget-aware adversarial patches for object detection was accepted.",
     "publication": "budget-aware-adaptive-adversarial-patches-for-black-box-object-detection",
-    "link_text": "Budget-Aware Adaptive Adversarial Patches for Black-Box Object Detection"
+    "link_text": "budget-aware adversarial patches for object detection"
   },
   {
     "date": "2026-03-20",
     "label": "Mar 2026",
     "kind": "Publication",
-    "text": "From MIRAGE to CLEAR was accepted to IEEE/IFIP DSN 2026.",
+    "text": "Our paper on explaining anomalies in vehicle perception systems was accepted.",
     "publication": "from-mirage-to-clear-component-level-explainable-anomaly-reasoning-for-autonomous-vehicle-perception-systems",
-    "link_text": "From MIRAGE to CLEAR"
+    "link_text": "explaining anomalies in vehicle perception systems"
   },
   {
     "date": "2026-03-15",
     "label": "Mar 2026",
     "kind": "Publication",
-    "text": "Three papers were accepted to the CVPR 2026 Workshops / 6th AdvML Workshop.",
+    "text": "Three papers on prompt tuning and traffic sign robustness were accepted at AdvML.",
     "publications": [
       "interpretable-adversarial-prompt-tuning-via-semantic-concepts",
       "sasa-sequence-aware-shadow-attacks-via-attention-alignment-for-traffic-sign-recognition",
       "auditing-traffic-sign-robustness-via-ddim-inversion-do-diffusion-latents-preserve-shadow-attacks"
-    ]
+    ],
+    "heading": "CVPR Workshops 2026",
+    "link_text": "Three papers",
+    "id": "cvpr-advml-2026"
   },
   {
     "date": "2026-01-31",
     "label": "Jan 2026",
     "kind": "Publication",
-    "text": "SLNet was accepted to ICRA 2026.",
+    "text": "Our paper on SLNet for lightweight 3D point cloud recognition was accepted.",
     "publication": "slnet-a-super-lightweight-geometry-adaptive-network-for-3d-point-cloud-recognition",
     "link_text": "SLNet"
   },
@@ -70,26 +124,33 @@
     "date": "2026-01-20",
     "label": "Jan 2026",
     "kind": "Publication",
-    "text": "Three papers were accepted to the IEEE Intelligent Vehicles Symposium 2026.",
+    "text": "Three papers on 3D perception and VLM robustness were accepted.",
     "publications": [
       "npnet-a-non-parametric-network-with-adaptive-gaussian-fourier-positional-encoding-for-3d-classification-and-se",
       "comparative-analysis-of-patch-attack-on-vlm-based-autonomous-driving-architectures",
       "toward-inherently-robust-vlms-against-visual-perception-attacks"
-    ]
+    ],
+    "heading": "IEEE IV 2026",
+    "link_text": "Three papers",
+    "id": "ieee-iv-2026"
   },
   {
     "date": "2026-01-10",
     "label": "Jan 2026",
     "kind": "Award",
-    "text": "Avoiding the Crash received the Best Paper Award at SAE/WCX 2025.",
+    "text": "Avoiding the Crash received the Outstanding Student Paper Award.",
     "publication": "avoiding-the-crash-a-vision-language-model-evaluation-of-critical-traffic-scenarios",
-    "link_text": "Avoiding the Crash"
+    "link_text": "Avoiding the Crash",
+    "heading": "SAE International"
   },
   {
-    "date": "2025-08-01",
-    "label": "2025–2026",
+    "date": "2025",
+    "label": "2025",
     "kind": "Project",
-    "text": "Serving as key personnel on the U.S. DOT UTC TraCR project Resilient Autonomous Vehicle Perception Under Adversarial Settings.",
-    "project": "tracr-resilient-av-perception"
+    "text": "I served as key personnel on a project to improve vehicle perception under attack.",
+    "project": "tracr-resilient-av-perception",
+    "heading": "U.S. DOT UTC TraCR",
+    "url": "/research/#projects",
+    "link_text": "vehicle perception under attack"
   }
 ]

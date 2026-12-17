@@ -11,9 +11,9 @@
   "venue_short": "BMVC",
   "venue": "British Machine Vision Conference (BMVC), 2026.",
   "type": "Conference paper",
-  "status": "Accepted",
+  "status": "Published",
   "featured": true,
-  "order": 4,
+  "order": 5,
   "topics": [
     "Vision-language models",
     "Test-time adaptation"
@@ -22,7 +22,11 @@
   "award": "",
   "image": "",
   "links": {
-    "paper": "https://arxiv.org/abs/2608.29395",
-    "pdf": "https://arxiv.org/pdf/2608.29395.pdf"
-  }
+    "paper": "https://bmvc2026.bmva.org/proceedings/papers/paper_01531/",
+    "pdf": "https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01531.pdf",
+    "doi": "https://doi.org/10.5244/C.40.347",
+    "code": "https://github.com/pedram-mohajer/GATE"
+  },
+  "highlight": "Poster",
+  "equal_first": true
 }
