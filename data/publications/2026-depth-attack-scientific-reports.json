@@ -20,10 +20,14 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2026-depth-attack-scientific-reports.webp",
   "links": {
     "paper": "https://www.nature.com/articles/s41598-026-82216-z",
     "pdf": "https://www.nature.com/articles/s41598-026-82216-z.pdf",
-    "doi": "https://doi.org/10.1038/s41598-026-82216-z"
-  }
+    "doi": "https://doi.org/10.1038/s41598-026-82216-z",
+    "bibtex": "/assets/files/bib/depth-attack-scientific-reports.bib"
+  },
+  "summary": "Two nearly identical road images can lead to different depth maps. We study how small changes to camera pixels distort estimates of distance.",
+  "image_alt": "Road images and depth maps show how a small perturbation affects Monodepth2.",
+  "image_credit": "Figure 4"
 }

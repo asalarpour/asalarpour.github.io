@@ -17,13 +17,16 @@
   ],
   "note": "",
   "award": "",
-  "image": "/assets/images/publications/point-gn-wacv-2025.webp",
+  "image": "/assets/images/publications/figures/2025-point-gn-a-non-parametric-network-using-gaussian-positional-encoding-for-point-cloud-classification.webp",
   "links": {
-    "paper": "https://doi.org/10.1109/WACV61041.2025.00344",
+    "paper": "https://openaccess.thecvf.com/content/WACV2025/html/Mohammadi_Point-GN_A_Non-Parametric_Network_using_Gaussian_Positional_Encoding_for_Point_WACV_2025_paper.html",
     "pdf": "https://openaccess.thecvf.com/content/WACV2025/papers/Mohammadi_Point-GN_A_Non-Parametric_Network_using_Gaussian_Positional_Encoding_for_Point_WACV_2025_paper.pdf",
     "code": "https://github.com/asalarpour/Point_GN",
-    "bibtex": "/assets/files/point-gn-wacv-2025.bib",
+    "bibtex": "/assets/files/bib/point-gn-a-non-parametric-network-using-gaussian-positional-encoding-for-point-cloud-classification.bib",
     "doi": "https://doi.org/10.1109/WACV61041.2025.00344"
   },
-  "equal_first": true
+  "equal_first": true,
+  "summary": "Point-GN encodes the positions of neighboring points with Gaussian functions, then uses these features to classify 3D shapes without training a network.",
+  "image_alt": "A point cloud of an airplane passes through Point-GN’s Gaussian feature encoder and classifier.",
+  "image_credit": "Figure 1"
 }

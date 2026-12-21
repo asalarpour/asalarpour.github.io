@@ -128,6 +128,8 @@ def validate(
             if value and not is_valid_link(value):
                 errors.append(f"publication '{pid}' has invalid {label} URL: {value}")
         image = pub.get("image", "")
+        if not is_valid_link(pub.get("image_source", "")):
+            errors.append(f"publication '{pid}' has an invalid image source")
         if image and image.startswith("/") and not (ROOT / image.lstrip("/")).exists():
             errors.append(f"publication '{pid}' image does not exist: {image}")
 
@@ -179,6 +181,12 @@ def validate(
 
 
 ICONS: dict[str, str] = {
+    "dataset": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"/></svg>',
+    "expand": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>',
+    "cite": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15h6V6H3v9c0 3 2 4 4 4m8-4h6V6h-7v9c0 3 2 4 4 4"/></svg>',
+    "slides": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h20M4 4v12h16V4m-8 12v5m-5 0h10M9 8l6 2-6 3Z"/></svg>',
+    "project": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h7l2 3h9v11H3Z"/></svg>',
+    "pdf": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h9l5 5v13H5ZM14 3v5h5m-7 2v7m-3-3 3 3 3-3"/></svg>',
     "scholar": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9.5 12 4l9 5.5-9 5.5L3 9.5Z"/><path d="M6.5 12v4.2c2.8 2.4 8.2 2.4 11 0V12"/><path d="M21 10v6"/></svg>',
     "github": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.7 9.7 0 0 0-3.1 18.9c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 4.9 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.7 5 .4.3.7 1 .7 1.9v2.9c0 .3.2.6.7.5A9.7 9.7 0 0 0 12 2.5Z"/></svg>',
     "linkedin": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 7.7A2.2 2.2 0 1 0 5.2 3.3a2.2 2.2 0 0 0 0 4.4ZM3.4 20.6H7V9H3.4v11.6ZM9.3 9h3.4v1.6h.1c.5-.9 1.6-2 3.4-2 3.7 0 4.4 2.4 4.4 5.6v6.4H17v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9.3V9Z"/></svg>',
@@ -364,6 +372,7 @@ def page_shell(
   <a class="skip-link" href="#main-content">Skip to content</a>
   {header_html(active, profile)}
   {body}
+  {publication_dialog() if active in ("home", "publications") else ""}
   {footer_html(profile)}
   <script src="/assets/js/site.js" defer></script>
   {extra_script}
@@ -392,28 +401,68 @@ def picture_html(src: str, alt: str, cls: str, *, width: int | None = None, heig
     return f'<img class="{esc(cls)}" src="{esc(src)}" alt="{esc(alt)}"{dimensions}{loading}>'
 
 
+def publication_dialog() -> str:
+    return """
+<dialog class="publication-dialog" aria-labelledby="pub-dialog-title" data-publication-dialog>
+  <div class="pub-dialog-heading">
+    <h2 id="pub-dialog-title"></h2>
+    <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+  </div>
+  <div data-figure-panel hidden>
+    <div class="figure-preview" tabindex="0" role="region" aria-label="Publication figure"></div>
+    <p class="figure-caption"></p>
+    <div class="publication-links">
+      <button type="button" data-zoom aria-pressed="false">Zoom in</button>
+      <a class="pub-link" data-original target="_blank" rel="noopener">Open full size ↗</a>
+    </div>
+  </div>
+  <div data-citation-panel hidden>
+    <pre tabindex="0"></pre>
+    <div class="publication-links">
+      <button type="button" data-copy>Copy BibTeX</button>
+      <a class="pub-link" data-download download>Download .bib</a>
+      <span role="status"></span>
+    </div>
+  </div>
+</dialog>"""
+
+
+def citation_text(url: str) -> str:
+    if not url.startswith("/assets/files/") or not url.endswith(".bib"):
+        return ""
+    path = (ROOT / url.lstrip("/")).resolve()
+    if (ROOT / "assets" / "files").resolve() not in path.parents:
+        raise ValueError(f"Invalid local citation path: {url}")
+    return path.read_text(encoding="utf-8").strip()
+
+
 def publication_links_html(pub: dict[str, Any]) -> str:
     labels = [
-        ("paper", "Paper"),
-        ("pdf", "PDF"),
-        ("code", "Code"),
-        ("project", "Project"),
-        ("doi", "DOI"),
-        ("bibtex", "BibTeX"),
+        ("paper", "Book" if pub["type"] == "Book chapter" else "Paper", "cv"),
+        ("pdf", "PDF", "pdf"),
+        ("code", "Code", "github"),
+        ("project", "Project", "project"),
+        ("dataset", "Dataset", "dataset"),
+        ("poster", "Poster", "external"),
+        ("slides", "Slides", "slides"),
+        ("doi", "DOI", "external"),
+        ("bibtex", "BibTeX", "cite"),
     ]
     links = pub.get("links", {})
     output: list[str] = []
     seen: set[str] = set()
-    for key, label in labels:
+    for key, label, symbol in labels:
         url = links.get(key, "")
         if not url or url in seen:
             continue
         seen.add(url)
-        download = ' download' if key == "bibtex" and url.startswith("/") else ""
+        citation = citation_text(url) if key == "bibtex" else ""
+        attrs = ' download data-bibtex' if citation else link_attrs(url)
         output.append(
-            f'<a class="pub-link" href="{esc(url)}"{link_attrs(url)}{download}>'
-            f'<span>{label}</span>{icon("external") if url.startswith("http") else ""}</a>'
+            f'<a class="pub-link" href="{esc(url)}"{attrs}>{icon(symbol)}<span>{label}</span></a>'
         )
+        if citation:
+            output.append(f'<template class="citation">{esc(citation)}</template>')
     return f'<div class="publication-links">{"".join(output)}</div>' if output else ""
 
 
@@ -421,19 +470,23 @@ def publication_html(pub: dict[str, Any], *, compact: bool = False) -> str:
     href = best_publication_url(pub)
     title = esc(pub["title"])
     title_html = f'<a href="{esc(href)}"{link_attrs(href)}>{title}</a>' if href else title
-    image = "" if compact else pub.get("image", "")
+    image = pub.get("image", "")
     image_html = ""
     classes = ["publication"]
     if compact:
         classes.append("publication-compact")
     if image:
         classes.append("has-image")
-        pic = picture_html(image, f"Representative figure for {pub['title']}", "publication-thumb")
-        if href:
-            pic = f'<a class="publication-thumb-link" href="{esc(href)}"{link_attrs(href)}>{pic}</a>'
-        else:
-            pic = f'<div class="publication-thumb-link">{pic}</div>'
-        image_html = pic
+        alt = pub.get("image_alt") or f"Representative figure for {pub['title']}"
+        credit = pub.get("image_credit", "")
+        source = pub.get("image_source") or pub.get("links", {}).get("pdf") or href
+        if credit == "Concept illustration":
+            source = ""
+        image_html = (
+            f'<a class="publication-thumb-link" href="{esc(image)}" data-figure'
+            f' data-credit="{esc(credit)}" data-source="{esc(source)}" aria-label="Enlarge figure for {title}">'
+            f'{picture_html(image, alt, "publication-thumb")}{icon("expand")}</a>'
+        )
 
     status = pub.get("status", "")
     status_html = f'<span class="pub-dot">{esc(status)}</span>' if status == "Accepted" else ""
@@ -443,10 +496,11 @@ def publication_html(pub: dict[str, Any], *, compact: bool = False) -> str:
     highlight_html = f' <span class="pub-highlight">{esc(highlight)}</span>' if highlight else ""
     note = pub.get("note", "")
     note_html = f'<p class="pub-note">{esc(note)}</p>' if note else ""
-    topics = "" if compact else "".join(f'<span class="topic">{esc(topic)}</span>' for topic in pub.get("topics", []))
-    topics_html = f'<div class="topic-list" aria-label="Topics">{topics}</div>' if topics else ""
+    summary = pub.get("summary", "")
+    summary_html = f'<p class="pub-summary">{esc(summary)}</p>' if summary else ""
+    venue_html = "" if compact else f'<p class="pub-venue">{esc(pub["venue"])}</p>'
     links_html = publication_links_html(pub)
-    search_text = " ".join([pub["title"], " ".join(pub["authors"]), pub["venue_short"], pub["venue"], highlight, award, note, " ".join(pub.get("topics", []))])
+    search_text = " ".join([pub["title"], " ".join(pub["authors"]), pub["venue_short"], pub["venue"], summary, highlight, award, note, " ".join(pub.get("topics", []))])
     data_attrs = (
         f' data-publication data-year="{pub["year"]}" data-type="{type_key(pub["type"])}"'
         f' data-search="{esc(search_text)}"'
@@ -455,11 +509,10 @@ def publication_html(pub: dict[str, Any], *, compact: bool = False) -> str:
 <article id="pub-{esc(pub['id'])}" class="{' '.join(classes)}"{data_attrs}>
   {image_html}
   <div class="publication-body">
-    <div class="pub-meta"><span class="venue-badge">{esc(pub['venue_short'])}</span><span>{pub['year']}</span><span class="pub-dot">{esc(pub['type'])}</span>{status_html}</div>
-    <h3>{title_html}{highlight_html}</h3>
+    <div class="pub-meta"><span class="venue-badge">{esc(pub['venue_short'])}</span><span>{pub['year']}</span><span class="pub-dot">{esc(pub['type'])}</span>{status_html}{highlight_html}</div>
+    <h3>{title_html}</h3>
     <p class="pub-authors">{render_author_list(pub['authors'], pub.get('equal_first', False))}</p>
-    <p class="pub-venue">{esc(pub['venue'])}</p>
-    {note_html}{award_html}{topics_html}{links_html}
+    {venue_html}{summary_html}{note_html}{award_html}{links_html}
   </div>
 </article>"""
 
@@ -609,7 +662,9 @@ def home_page(site: dict[str, Any], profile: dict[str, Any], research: dict[str,
           </picture>
         </div>
       </div>
-      <p class="hero-intro">{esc(profile['intro'])}</p>
+      <div class="hero-intro"><p>{esc(profile['intro'])}</p>
+        {f'<p>{esc(profile["previous"])}</p>' if profile.get('previous') else ''}
+      </div>
       {render_profile_links(profile)}
     </div>
   </section>
@@ -710,18 +765,18 @@ def publications_page(site: dict[str, Any], profile: dict[str, Any], publication
     years = "".join(f'<option value="{year}">{year}</option>' for year in sorted(grouped, reverse=True))
     body = f"""
 <main id="main-content">
-  {page_hero('Publications', f"{len(publications)} publications spanning secure autonomous perception, vision-language models, 3D computer vision, and earlier work in signal processing and machine learning.", 'Research record')}
+  {page_hero('Publications', f"{len(publications)} publications and preprints spanning autonomous perception, vision-language models, 3D vision, and machine learning.", 'Research record')}
   <section class="page-content">
     <div class="container">
       <form class="filters" data-publication-filters role="search" aria-label="Filter publications">
-        <div class="field"><label for="pub-search">Search</label><input id="pub-search" type="search" name="q" placeholder="Title, author, venue, or topic"></div>
+        <div class="field"><label for="pub-search">Search</label><input id="pub-search" type="search" name="q" placeholder="Title, author, topic…"></div>
         <div class="field"><label for="pub-type">Type</label><select id="pub-type" name="type"><option value="all">All types</option><option value="conference">Conference papers</option><option value="journal">Journal articles</option><option value="workshop">Workshop papers</option><option value="book">Book chapters</option><option value="preprint">Preprints</option><option value="report">Technical reports</option><option value="online">Online articles</option></select></div>
         <div class="field"><label for="pub-year">Year</label><select id="pub-year" name="year"><option value="all">All years</option>{years}</select></div>
         <button class="filter-reset" type="button" data-filter-reset>Reset</button>
       </form>
-      <p class="results-summary" data-results-summary aria-live="polite">{len(publications)} publications shown</p>
+      <p class="results-summary" data-results-summary aria-live="polite">{len(publications)} works shown</p>
       <div data-publication-results>{''.join(groups)}</div>
-      <div class="empty-results" data-empty-results>No publications match these filters.</div>
+      <div class="empty-results" data-empty-results>No works match these filters.</div>
     </div>
   </section>
 </main>"""

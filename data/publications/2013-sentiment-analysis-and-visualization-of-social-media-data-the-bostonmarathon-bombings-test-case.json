@@ -18,8 +18,12 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2013-sentiment-analysis-and-visualization-of-social-media-data-the-bostonmarathon-bombings-test-case.webp",
   "links": {
-    "paper": "https://www.researchgate.net/publication/268503467_Sentiment_Analysis_and_Visualization_of_Social_Media_Data_The_BostonMarathon_Bombings_test_case"
-  }
+    "paper": "https://www.researchgate.net/publication/268503467_Sentiment_Analysis_and_Visualization_of_Social_Media_Data_The_BostonMarathon_Bombings_test_case",
+    "bibtex": "/assets/files/bib/sentiment-analysis-and-visualization-of-social-media-data-the-bostonmarathon-bombings-test-case.bib"
+  },
+  "summary": "We visualize the hashtags and sentiments in social media posts about the Boston Marathon bombings to examine patterns in the public response.",
+  "image_alt": "Bubble sizes show hashtag frequencies on a log scale in Boston Marathon tweets.",
+  "image_credit": "Figure 14"
 }

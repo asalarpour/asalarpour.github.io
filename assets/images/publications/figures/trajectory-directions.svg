@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="960" height="600" role="img">
+  <title>Comparing the directions of three paths</title>
+  <rect width="640" height="400" fill="#f3f7fa"/>
+  <g font-family="Arial, sans-serif" font-size="24" font-weight="600" fill="#17334c" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+        <path d="M56 0H0V56" fill="none" stroke="#cfdee6" stroke-width="2"/>
+      </pattern>
+      <g id="route" fill="none" stroke="currentColor" stroke-width="8">
+        <path d="M0 0 103-61H219L316-136H464m-18-16 18 16-18 16"/>
+        <g fill="white">
+          <circle r="9"/><circle cx="103" cy="-61" r="9"/><circle cx="219" cy="-61" r="9"/><circle cx="316" cy="-136" r="9"/>
+        </g>
+      </g>
+    </defs>
+    <path d="M28 27h584v346H28Z" fill="url(#grid)"/>
+    <g stroke="#c45a21" fill="none" stroke-width="8">
+      <path d="M66 68h111l136 135 100 49 65 88h82m-18-16 18 16-18 16"/>
+      <g fill="white">
+        <circle cx="66" cy="68" r="9"/><circle cx="177" cy="68" r="9"/><circle cx="313" cy="203" r="9"/><circle cx="413" cy="252" r="9"/><circle cx="478" cy="340" r="9"/>
+      </g>
+    </g>
+    <use href="#route" color="#163a5d" x="59" y="254"/>
+    <use href="#route" color="#19867c" x="91" y="348"/>
+  </g>
+</svg>

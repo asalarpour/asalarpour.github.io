@@ -20,13 +20,17 @@
   ],
   "note": "",
   "award": "",
-  "image": "/assets/images/publications/npnet-iv-2026.webp",
+  "image": "/assets/images/publications/figures/2026-npnet-a-non-parametric-network-with-adaptive-gaussian-fourier-positional-encoding-for-3d-classification-and-se.webp",
   "links": {
     "paper": "https://arxiv.org/abs/2602.00542",
     "pdf": "https://arxiv.org/pdf/2602.00542",
     "code": "https://github.com/m-saeid/NPNet",
     "project": "https://m-saeid.github.io/NPNet/",
-    "doi": "https://doi.org/10.1109/IV66570.2026.11624128"
+    "doi": "https://doi.org/10.1109/IV66570.2026.11624128",
+    "bibtex": "/assets/files/bib/npnet-a-non-parametric-network-with-adaptive-gaussian-fourier-positional-encoding-for-3d-classification-and-se.bib"
   },
-  "highlight": "Oral presentation"
+  "highlight": "Oral presentation",
+  "summary": "NPNet adjusts its encoding to the spacing of nearby 3D points to recognize objects and label their parts without training network weights.",
+  "image_alt": "Colored 3D points show which parts of each object receive attention from different networks.",
+  "image_credit": "Figure 6"
 }

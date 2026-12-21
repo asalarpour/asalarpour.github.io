@@ -27,9 +27,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2026-adversarial-prompts-for-acceptance-collapse-in-speculative-decoding.webp",
   "links": {
     "paper": "https://arxiv.org/abs/2607.21804",
-    "pdf": "https://arxiv.org/pdf/2607.21804"
-  }
+    "pdf": "https://arxiv.org/pdf/2607.21804",
+    "bibtex": "/assets/files/bib/adversarial-prompts-for-acceptance-collapse-in-speculative-decoding.bib"
+  },
+  "summary": "A fast draft model proposes words for a larger model to verify. We test whether short prompt additions can make the verifier reject more of those words.",
+  "image_alt": "The three stages of ADSD show how it selects a prompt suffix and checks its effect on decoding.",
+  "image_credit": "Figure 2"
 }

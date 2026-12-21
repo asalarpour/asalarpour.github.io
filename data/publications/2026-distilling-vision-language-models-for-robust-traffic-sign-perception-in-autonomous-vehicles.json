@@ -20,11 +20,15 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2026-distilling-vision-language-models-for-robust-traffic-sign-perception-in-autonomous-vehicles.webp",
   "links": {
     "paper": "https://arxiv.org/abs/2608.08815",
-    "pdf": "https://arxiv.org/pdf/2608.08815.pdf",
+    "pdf": "https://arxiv.org/pdf/2608.08815",
     "doi": "https://doi.org/10.1109/IROS61738.2026.11776521",
-    "code": "https://github.com/pedram-mohajer/LAMDA"
-  }
+    "code": "https://github.com/pedram-mohajer/LAMDA",
+    "bibtex": "/assets/files/bib/distilling-vision-language-models-for-robust-traffic-sign-perception-in-autonomous-vehicles.bib"
+  },
+  "summary": "LAMDA uses language descriptions of traffic signs during training to help a compact classifier handle shadows, glare, and printed patches on the road.",
+  "image_alt": "Traffic signs under shadows, bright light, and printed patches.",
+  "image_credit": "Figure 1"
 }

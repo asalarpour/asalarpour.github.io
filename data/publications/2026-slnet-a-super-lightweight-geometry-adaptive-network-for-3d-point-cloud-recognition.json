@@ -19,12 +19,16 @@
   ],
   "note": "",
   "award": "",
-  "image": "/assets/images/publications/slnet-icra-2026.webp",
+  "image": "/assets/images/publications/figures/2026-slnet-a-super-lightweight-geometry-adaptive-network-for-3d-point-cloud-recognition.webp",
   "links": {
     "paper": "https://arxiv.org/abs/2603.07454",
     "pdf": "https://arxiv.org/pdf/2603.07454",
     "code": "https://github.com/m-saeid/SLNet",
     "project": "https://m-saeid.github.io/SLNet/",
-    "doi": "https://doi.org/10.1109/ICRA57385.2026.11697562"
-  }
+    "doi": "https://doi.org/10.1109/ICRA57385.2026.11697562",
+    "bibtex": "/assets/files/bib/slnet-a-super-lightweight-geometry-adaptive-network-for-3d-point-cloud-recognition.bib"
+  },
+  "summary": "SLNet adapts its features to local 3D geometry. We examine how much computation and memory a small network needs to recognize objects.",
+  "image_alt": "Saliency maps highlight the parts of four point clouds that influence each network’s predictions.",
+  "image_credit": "Figure 5"
 }

@@ -20,9 +20,14 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2011-vehicle-tracking-using-kalman-filter-and-features.webp",
   "links": {
     "paper": "https://doi.org/10.5121/sipij.2011.2201",
-    "doi": "https://doi.org/10.5121/sipij.2011.2201"
-  }
+    "doi": "https://doi.org/10.5121/sipij.2011.2201",
+    "pdf": "https://www.aircconline.com/sipij/V2N2/2211sipij01.pdf",
+    "bibtex": "/assets/files/bib/vehicle-tracking-using-kalman-filter-and-features.bib"
+  },
+  "summary": "A Kalman filter predicts where a vehicle will appear next. Visual features help match that prediction to the same vehicle in the next frame.",
+  "image_alt": "Red markers track vehicles across four frames of freeway traffic.",
+  "image_credit": "Figure 2"
 }

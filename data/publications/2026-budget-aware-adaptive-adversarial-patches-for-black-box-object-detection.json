@@ -19,12 +19,16 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2026-budget-aware-adaptive-adversarial-patches-for-black-box-object-detection.webp",
   "links": {
     "paper": "https://arxiv.org/abs/2606.18318",
     "pdf": "https://arxiv.org/pdf/2606.18318",
     "doi": "https://doi.org/10.1109/ICIP61757.2026.11630525",
-    "code": "https://github.com/pedram-mohajer/PatchBandit"
+    "code": "https://github.com/pedram-mohajer/PatchBandit",
+    "bibtex": "/assets/files/bib/budget-aware-adaptive-adversarial-patches-for-black-box-object-detection.bib"
   },
-  "highlight": "Spotlight · Oral"
+  "highlight": "Spotlight · Oral",
+  "summary": "Can a small printed patch fool an object detector? PatchBandit adjusts the patch’s position, appearance, and size within a fixed number of queries.",
+  "image_alt": "A printed patch changes the detector’s top prediction from bicycle to motorbike.",
+  "image_credit": "Figure 1(a–b)"
 }

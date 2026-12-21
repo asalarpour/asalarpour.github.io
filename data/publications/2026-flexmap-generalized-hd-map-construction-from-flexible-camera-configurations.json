@@ -25,9 +25,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2026-flexmap-generalized-hd-map-construction-from-flexible-camera-configurations.webp",
   "links": {
     "paper": "https://arxiv.org/abs/2601.22376",
-    "pdf": "https://arxiv.org/pdf/2601.22376"
-  }
+    "pdf": "https://arxiv.org/pdf/2601.22376",
+    "bibtex": "/assets/files/bib/flexmap-generalized-hd-map-construction-from-flexible-camera-configurations.bib"
+  },
+  "summary": "FlexMap builds detailed road maps from camera views and tests how well the mapping system handles changes in camera placement and coverage.",
+  "image_alt": "Road views from nuScenes and predicted maps of crossings, lane dividers, and boundaries.",
+  "image_credit": "Figure 7"
 }

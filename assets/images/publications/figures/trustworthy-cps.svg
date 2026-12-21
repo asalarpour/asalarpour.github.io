@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="960" height="600" role="img">
+  <title>Cyber-physical control loop</title>
+  <rect width="640" height="400" fill="#f3f7fa"/>
+  <g font-family="Arial, sans-serif" font-size="24" font-weight="600" fill="#17334c" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="none" stroke="#7895a5" stroke-width="6">
+      <path d="M159 183 236 110m-23 0h23v22M404 110l77 73h-22m22 0v-22M430 267H211l17 15m-17-15 17-15"/>
+    </g>
+    <g transform="translate(320 97)">
+      <path d="M-65-43 0-66 65-43V4Q65 53 0 81-65 53-65 4Z" fill="#193958"/>
+      <path d="M-52-33 0-51 52-33V1Q52 43 0 66-52 43-52 1Z" fill="none" stroke="#81daca" stroke-width="4"/>
+      <text x="0" y="19" text-anchor="middle" font-size="46" fill="white">AI</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="320" y="212">Controller</text>
+      <text x="119" y="364">Sensors</text>
+      <text x="508" y="364">System</text>
+    </g>
+    <circle cx="120" cy="257" r="73" fill="#d5eeed"/>
+    <circle cx="120" cy="258" r="15" fill="#1d7673"/>
+    <path d="M96 234a34 34 0 0 0 0 48m48 0a34 34 0 0 0 0-48m-62-14a54 54 0 0 0 0 76m76 0a54 54 0 0 0 0-76" fill="none" stroke="#1d7673" stroke-width="9"/>
+    <circle cx="520" cy="257" r="73" fill="#fae4d5"/>
+    <path d="M475 299v-49l32-20v20l30-20v21h8l4-44h15l4 92Z" fill="#bc5424"/>
+    <path d="M489 274h10m15 0h10m15 0h10" fill="none" stroke="#fff0df" stroke-width="12" stroke-linecap="butt"/>
+  </g>
+</svg>

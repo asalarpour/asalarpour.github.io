@@ -18,9 +18,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/diet-model.svg",
   "links": {
     "paper": "https://pubmed.ncbi.nlm.nih.gov/25088089/",
-    "doi": "https://doi.org/10.1111/jpn.12235"
-  }
+    "doi": "https://doi.org/10.1111/jpn.12235",
+    "bibtex": "/assets/files/bib/modelling-broilers-abdominal-fat-in-response-to-dietary-treatments.bib"
+  },
+  "summary": "We model how different diets affect the amount of fat that broilers store in the abdomen.",
+  "image_alt": "Dietary inputs feed into a model that estimates abdominal fat in broilers.",
+  "image_credit": "Concept illustration"
 }

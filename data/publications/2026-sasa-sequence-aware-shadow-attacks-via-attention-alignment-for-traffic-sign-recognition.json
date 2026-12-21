@@ -20,10 +20,14 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2026-sasa-sequence-aware-shadow-attacks-via-attention-alignment-for-traffic-sign-recognition.webp",
   "links": {
     "paper": "https://openaccess.thecvf.com/content/CVPR2026W/6thAdvML@CV/html/Salarpour_SASA_Sequence-Aware_Shadow_Attacks_via_Attention_Alignment_for_Traffic_Sign_CVPRW_2026_paper.html",
-    "pdf": "https://openaccess.thecvf.com/content/CVPR2026W/6thAdvML@CV/papers/Salarpour_SASA_Sequence-Aware_Shadow_Attacks_via_Attention_Alignment_for_Traffic_Sign_CVPRW_2026_paper.pdf"
+    "pdf": "https://openaccess.thecvf.com/content/CVPR2026W/6thAdvML@CV/papers/Salarpour_SASA_Sequence-Aware_Shadow_Attacks_via_Attention_Alignment_for_Traffic_Sign_CVPRW_2026_paper.pdf",
+    "bibtex": "/assets/files/bib/sasa-sequence-aware-shadow-attacks-via-attention-alignment-for-traffic-sign-recognition.bib"
   },
-  "equal_first": true
+  "equal_first": true,
+  "summary": "SASA follows a traffic sign across video frames and uses the model’s attention to find shadows that keep misleading it as the vehicle approaches.",
+  "image_alt": "A left-turn sign under three shadow patterns, shown at two settings each.",
+  "image_credit": "Figure 3, first two rows"
 }

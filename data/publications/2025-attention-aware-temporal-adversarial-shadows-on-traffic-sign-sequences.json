@@ -22,11 +22,16 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2025-attention-aware-temporal-adversarial-shadows-on-traffic-sign-sequences.webp",
   "links": {
     "paper": "https://openaccess.thecvf.com/content/CVPR2025W/AdvML/html/MohajerAnsari_Attention-Aware_Temporal_Adversarial_Shadows_on_Traffic_Sign_Sequences_CVPRW_2025_paper.html",
     "pdf": "https://openaccess.thecvf.com/content/CVPR2025W/AdvML/papers/MohajerAnsari_Attention-Aware_Temporal_Adversarial_Shadows_on_Traffic_Sign_Sequences_CVPRW_2025_paper.pdf",
-    "doi": "https://doi.org/10.1109/CVPRW67362.2025.00344"
+    "doi": "https://doi.org/10.1109/CVPRW67362.2025.00344",
+    "code": "https://github.com/pedram-mohajer/ShadowSeq",
+    "bibtex": "/assets/files/bib/attention-aware-temporal-adversarial-shadows-on-traffic-sign-sequences.bib"
   },
-  "equal_first": true
+  "equal_first": true,
+  "summary": "We track which parts of a sign attract a classifier’s attention and test how a single shadow pattern affects recognition across a video sequence.",
+  "image_alt": "A shadow moves across a blue directional sign in successive frames.",
+  "image_credit": "Figure 1"
 }

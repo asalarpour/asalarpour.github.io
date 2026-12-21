@@ -18,8 +18,12 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2016-optimizing-parameters-contributing-to-riveting-quality-using-imperialist-competitive-algorithm-and-predicting.webp",
   "links": {
-    "paper": "https://www.virascience.com/article/261514/"
-  }
+    "paper": "https://www.virascience.com/article/261514/",
+    "bibtex": "/assets/files/bib/optimizing-parameters-contributing-to-riveting-quality-using-imperialist-competitive-algorithm-and-predicting.bib"
+  },
+  "summary": "We compare three models for predicting the quality of a riveted joint and use those predictions to search for better riveting settings.",
+  "image_alt": "Finite element mesh showing deformation around a riveted joint.",
+  "image_credit": "Figure 4"
 }

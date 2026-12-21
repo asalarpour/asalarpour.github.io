@@ -20,9 +20,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2026-auditing-traffic-sign-robustness-via-ddim-inversion-do-diffusion-latents-preserve-shadow-attacks.webp",
   "links": {
     "paper": "https://openaccess.thecvf.com/content/CVPR2026W/6thAdvML%40CV/html/McEntarffer_Auditing_Traffic-Sign_Robustness_via_DDIM_Inversion_Do_Diffusion_Latents_Preserve_CVPRW_2026_paper.html",
-    "pdf": "https://openaccess.thecvf.com/content/CVPR2026W/6thAdvML%40CV/papers/McEntarffer_Auditing_Traffic-Sign_Robustness_via_DDIM_Inversion_Do_Diffusion_Latents_Preserve_CVPRW_2026_paper.pdf"
-  }
+    "pdf": "https://openaccess.thecvf.com/content/CVPR2026W/6thAdvML%40CV/papers/McEntarffer_Auditing_Traffic-Sign_Robustness_via_DDIM_Inversion_Do_Diffusion_Latents_Preserve_CVPRW_2026_paper.pdf",
+    "bibtex": "/assets/files/bib/auditing-traffic-sign-robustness-via-ddim-inversion-do-diffusion-latents-preserve-shadow-attacks.bib"
+  },
+  "summary": "We reconstruct traffic signs with a diffusion model and check whether the shadows that fooled a classifier still fool it after reconstruction.",
+  "image_alt": "Original and reconstructed stop signs with and without shadows.",
+  "image_credit": "Figure 3"
 }

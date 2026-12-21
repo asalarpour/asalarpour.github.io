@@ -19,9 +19,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2017-a-multiresolution-approach-to-trajectory-description.webp",
   "links": {
     "paper": "https://doi.org/10.1109/PRIA.2017.7983019",
-    "doi": "https://doi.org/10.1109/PRIA.2017.7983019"
-  }
+    "doi": "https://doi.org/10.1109/PRIA.2017.7983019",
+    "bibtex": "/assets/files/bib/a-multiresolution-approach-to-trajectory-description.bib"
+  },
+  "summary": "We describe a path at several levels of detail, from its overall direction to the smaller turns along the way.",
+  "image_alt": "Colored paths show trajectory clusters at a road junction and in an indoor scene.",
+  "image_credit": "Figure 6"
 }

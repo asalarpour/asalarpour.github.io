@@ -22,11 +22,16 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2025-wip-from-detection-to-explanation-using-llms-for-adversarial-scenario-analysis-in-vehicles.webp",
   "links": {
     "paper": "https://www.usenix.org/conference/vehiclesec25/presentation/fernandez",
     "pdf": "https://www.usenix.org/system/files/vehiclesec25-fernandez.pdf",
-    "code": "https://github.com/tigerseclab/VehicleSec25_LLM_Reasoning"
+    "code": "https://github.com/tigerseclab/VehicleSec25_LLM_Reasoning",
+    "slides": "https://davidferna.com/publications/vehiclesec-2025/presentations/vehiclesec-25_paper74_slides_Fernandez.pdf",
+    "bibtex": "/assets/files/bib/wip-from-detection-to-explanation-using-llms-for-adversarial-scenario-analysis-in-vehicles.bib"
   },
-  "highlight": "Work in progress"
+  "highlight": "Work in progress",
+  "summary": "We use traffic rules and vehicle observations to test whether language models can distinguish sensor errors from deliberate manipulation.",
+  "image_alt": "Two matrices compare model explanations using word overlap and sentence embeddings.",
+  "image_credit": "Figure 2"
 }

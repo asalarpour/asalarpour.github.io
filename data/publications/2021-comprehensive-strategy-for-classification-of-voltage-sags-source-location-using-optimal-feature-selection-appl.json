@@ -18,9 +18,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2021-comprehensive-strategy-for-classification-of-voltage-sags-source-location-using-optimal-feature-selection-appl.webp",
   "links": {
     "paper": "https://www.sciencedirect.com/science/article/pii/S0142061520302040",
-    "doi": "https://doi.org/10.1016/j.ijepes.2020.106363"
-  }
+    "doi": "https://doi.org/10.1016/j.ijepes.2020.106363",
+    "bibtex": "/assets/files/bib/comprehensive-strategy-for-classification-of-voltage-sags-source-location-using-optimal-feature-selection-appl.bib"
+  },
+  "summary": "A voltage drop can originate on either side of a monitoring point. We select signal features and compare classifiers that locate its source.",
+  "image_alt": "Two feature combinations separate upstream and downstream voltage sags in 3D.",
+  "image_credit": "Figure 9 (c–d)"
 }

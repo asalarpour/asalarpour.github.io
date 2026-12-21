@@ -18,9 +18,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/laser-ranging.svg",
   "links": {
     "paper": "https://doi.org/10.1109/iCREATE.2014.6828349",
-    "doi": "https://doi.org/10.1109/iCREATE.2014.6828349"
-  }
+    "doi": "https://doi.org/10.1109/iCREATE.2014.6828349",
+    "bibtex": "/assets/files/bib/long-term-estimation-of-human-spatial-interactions-through-multiple-laser-ranging-sensors.bib"
+  },
+  "summary": "We combine observations from several laser sensors to estimate how people share space and interact over extended periods.",
+  "image_alt": "Two scanning sensors cover overlapping areas and track paths through a shared space.",
+  "image_credit": "Concept illustration"
 }

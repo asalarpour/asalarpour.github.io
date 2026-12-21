@@ -18,11 +18,15 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2025-point-ln-a-lightweight-framework-for-efficient-point-cloud-classification-using-non-parametric-positional-enco.webp",
   "links": {
     "paper": "https://arxiv.org/abs/2501.14238",
     "pdf": "https://arxiv.org/pdf/2501.14238",
     "code": "https://github.com/asalarpour/Point_LN",
-    "doi": "https://doi.org/10.1109/CSICC65765.2025.10967399"
-  }
+    "doi": "https://doi.org/10.1109/CSICC65765.2025.10967399",
+    "bibtex": "/assets/files/bib/point-ln-a-lightweight-framework-for-efficient-point-cloud-classification-using-non-parametric-positional-enco.bib"
+  },
+  "summary": "Point-LN combines fixed positional features with a small trainable classifier to recognize objects from their 3D coordinates.",
+  "image_alt": "An airplane point cloud passes through fixed feature encoders and a trainable classifier.",
+  "image_credit": "Figure 1"
 }

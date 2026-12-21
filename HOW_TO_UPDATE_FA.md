@@ -5,7 +5,8 @@
 بعد از هر تغییر این دستور را اجرا کنید:
 
 ```bash
-python3 scripts/build_site.py
+python3 scripts/build_site.py --output dist
+python3 scripts/check_site.py --site dist
 ```
 
 سپس تغییرات را Commit و Push کنید. GitHub Actions نیز هنگام انتشار دوباره همین build و validation را اجرا می‌کند.
@@ -106,14 +107,21 @@ data/publications/2027-my-new-paper.json
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "summary": "We study how shadows affect a vehicle’s ability to read road signs.",
+  "image": "/assets/images/publications/figures/my-new-paper.webp",
+  "image_alt": "A traffic sign before and after a shadow falls across it.",
+  "image_credit": "Figure 2",
+  "image_source": "",
   "links": {
     "paper": "https://...",
     "pdf": "https://...pdf",
     "code": "https://github.com/...",
     "project": "https://...",
+    "dataset": "",
+    "poster": "",
+    "slides": "",
     "doi": "https://doi.org/...",
-    "bibtex": ""
+    "bibtex": "/assets/files/bib/my-new-paper.bib"
   }
 }
 ```
@@ -123,12 +131,19 @@ data/publications/2027-my-new-paper.json
 برای مشارکت برابر دو نویسندهٔ اول، `equal_first` را روی `true` بگذارید. نوع ارائه مثل
 `Spotlight · Oral` را در `highlight`، توضیح تکمیلی را در `note` و نام جایزه را در `award` بنویسید.
 
-لینک‌های خالی نمایش داده نمی‌شوند. ترتیب پیشنهادی لینک‌ها:
+خلاصهٔ انگلیسی را در یک یا دو جمله در `summary` بنویسید. متن خلاصه و واژه‌های `topics` قابل جست‌وجو هستند.
+تصویر را در پوشهٔ `assets/images/publications/figures` بگذارید. تصویر افقی با نسبت ۸ به ۵ در قاب جا می‌گیرد. تصویرهای دیگر هم بدون بریدگی نشان داده می‌شوند.
+در `image_alt` آنچه در تصویر دیده می‌شود و در `image_credit` شمارهٔ شکل را بنویسید.
+برای شکل مقاله، منبع به‌طور خودکار به PDF یا صفحهٔ مقاله پیوند می‌خورد. اگر منبع دیگری مثل اسلاید دارید، نشانی آن را در `image_source` بنویسید.
+برای طرح مفهومی از عبارت دقیق `Concept illustration` استفاده کنید.
+برای کپی و دانلود ارجاع، فایل BibTeX همان اثر را در `assets/files/bib` قرار دهید و مسیر آن را مانند نمونه وارد کنید.
+لینک‌های خالی و آدرس‌های تکراری نمایش داده نمی‌شوند.
 
 - `paper`: صفحهٔ رسمی مقاله، arXiv abstract یا صفحهٔ ناشر
 - `pdf`: لینک مستقیم PDF
 - `code`: مخزن GitHub
 - `project`: صفحهٔ پروژه
+- `dataset` برای مجموعه‌داده، `slides` برای اسلاید و `poster` برای صفحهٔ پوستر
 - `doi`: لینک کامل DOI با `https://doi.org/`
 - `bibtex`: فایل BibTeX محلی یا لینک معتبر
 

@@ -18,9 +18,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/trajectory-directions.svg",
   "links": {
     "paper": "https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/iet-spr.2018.5235",
-    "doi": "https://doi.org/10.1049/iet-spr.2018.5235"
-  }
+    "doi": "https://doi.org/10.1049/iet-spr.2018.5235",
+    "bibtex": "/assets/files/bib/direction-based-similarity-measure-to-trajectory-clustering.bib"
+  },
+  "summary": "Two travelers can follow similar turns on different streets. We group trajectories by comparing their changes in direction.",
+  "image_alt": "Two paths share a sequence of turns, while a third follows a different direction.",
+  "image_credit": "Concept illustration"
 }

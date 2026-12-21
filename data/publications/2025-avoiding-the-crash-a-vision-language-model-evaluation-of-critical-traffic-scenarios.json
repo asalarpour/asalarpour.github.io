@@ -20,9 +20,15 @@
   ],
   "note": "",
   "award": "SAE International Outstanding Student Paper Award (2026)",
-  "image": "",
+  "image": "/assets/images/publications/figures/2025-avoiding-the-crash-a-vision-language-model-evaluation-of-critical-traffic-scenarios.webp",
   "links": {
-    "paper": "https://doi.org/10.4271/2025-01-8213",
-    "doi": "https://doi.org/10.4271/2025-01-8213"
-  }
+    "paper": "https://saemobilus.sae.org/articles/avoiding-crash-a-vision-language-model-evaluation-critical-traffic-scenarios-2025-01-8213",
+    "doi": "https://doi.org/10.4271/2025-01-8213",
+    "pdf": "https://mpese.com/publication/fernandez-2025-avoiding/2025-01-8213.pdf",
+    "slides": "https://davidferna.com/publications/avoiding-the-crash/presentations/WCX%202025%20Speaker.pdf",
+    "bibtex": "/assets/files/bib/avoiding-the-crash-a-vision-language-model-evaluation-of-critical-traffic-scenarios.bib"
+  },
+  "summary": "Can a vision-language model recognize danger before a collision? We compare its descriptions of critical traffic events with what happens in dashcam footage.",
+  "image_alt": "A diagram and dashcam frames trace a red-light collision alongside the MoE-LLaVA model’s descriptions.",
+  "image_credit": "Figure 2"
 }

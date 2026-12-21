@@ -18,9 +18,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2014-using-soft-computing-to-predict-broilers-performance-in-response-to-herbal-additives.webp",
   "links": {
     "paper": "https://doi.org/10.1399/eps.2014.57",
-    "doi": "https://doi.org/10.1399/eps.2014.57"
-  }
+    "doi": "https://doi.org/10.1399/eps.2014.57",
+    "bibtex": "/assets/files/bib/using-soft-computing-to-predict-broilers-performance-in-response-to-herbal-additives.bib"
+  },
+  "summary": "We use diet and initial body weight to predict how broilers grow when their feed includes herbal additives.",
+  "image_alt": "Neural network predicting live weight from diet and initial weight.",
+  "image_credit": "Figure 1"
 }

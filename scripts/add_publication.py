@@ -43,12 +43,19 @@ def main() -> None:
     featured = ask("Show on homepage? (y/n)", "n").lower().startswith("y")
     topics = [x.strip() for x in ask("Topics, separated by commas").split(",") if x.strip()]
 
+    summary = ask("Short plain-language research summary")
+    image = ask("Figure path (e.g., /assets/images/publications/example.webp)")
+    image_alt = ask("Describe the figure for screen readers") if image else ""
+    image_credit = ask("Figure number or illustration credit") if image else ""
     links = {}
     for key, label in (
         ("paper", "Paper/page URL"),
         ("pdf", "Direct PDF URL"),
         ("code", "Code URL"),
         ("project", "Project URL"),
+        ("dataset", "Dataset URL"),
+        ("slides", "Slides URL"),
+        ("poster", "Poster URL"),
         ("doi", "DOI URL"),
         ("bibtex", "BibTeX URL/path"),
     ):
@@ -76,7 +83,10 @@ def main() -> None:
         "topics": topics,
         "note": "",
         "award": "",
-        "image": "",
+        "summary": summary,
+        "image": image,
+        "image_alt": image_alt,
+        "image_credit": image_credit,
         "links": links,
     }
     output = PUBLICATIONS / f"{year}-{pub_id}.json"

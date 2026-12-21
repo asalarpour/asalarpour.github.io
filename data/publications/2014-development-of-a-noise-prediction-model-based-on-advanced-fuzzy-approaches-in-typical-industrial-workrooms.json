@@ -20,8 +20,12 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2014-development-of-a-noise-prediction-model-based-on-advanced-fuzzy-approaches-in-typical-industrial-workrooms.webp",
   "links": {
-    "paper": "https://pubmed.ncbi.nlm.nih.gov/24728753/"
-  }
+    "paper": "https://pubmed.ncbi.nlm.nih.gov/24728753/",
+    "bibtex": "/assets/files/bib/development-of-a-noise-prediction-model-based-on-advanced-fuzzy-approaches-in-typical-industrial-workrooms.bib"
+  },
+  "summary": "We use fuzzy models to estimate workplace noise from operating conditions such as machine speed and the number of active heads.",
+  "image_alt": "Predicted workplace noise by embroidery speed and number of heads.",
+  "image_credit": "Figure 5"
 }

@@ -23,11 +23,16 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2026-comparative-analysis-of-patch-attack-on-vlm-based-autonomous-driving-architectures.webp",
   "links": {
     "paper": "https://arxiv.org/abs/2603.08897",
     "pdf": "https://arxiv.org/pdf/2603.08897",
     "code": "https://github.com/David-FR/VLMsPatchAttack",
-    "doi": "https://doi.org/10.1109/IV66570.2026.11624055"
-  }
+    "doi": "https://doi.org/10.1109/IV66570.2026.11624055",
+    "slides": "https://davidferna.com/publications/comparative-patch-attack-vlm/presentations/VLM_PatchAttack_IV2026.pdf",
+    "bibtex": "/assets/files/bib/comparative-analysis-of-patch-attack-on-vlm-based-autonomous-driving-architectures.bib"
+  },
+  "summary": "We place patches in simulated street scenes and compare how three driving models respond as the vehicle gets closer.",
+  "image_alt": "A simulated vehicle approaches a bus shelter while a driving model responds to a patch near the crosswalk.",
+  "image_credit": "Figure 2"
 }

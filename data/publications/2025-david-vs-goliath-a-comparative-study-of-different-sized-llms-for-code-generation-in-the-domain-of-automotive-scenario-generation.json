@@ -23,9 +23,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2025-david-vs-goliath-a-comparative-study-of-different-sized-llms-for-code-generation-in-the-domain-of-automotive-scenario-generation.webp",
   "links": {
     "paper": "https://arxiv.org/abs/2510.14115",
-    "pdf": "https://arxiv.org/pdf/2510.14115"
-  }
+    "pdf": "https://arxiv.org/pdf/2510.14115",
+    "bibtex": "/assets/files/bib/david-vs-goliath-a-comparative-study-of-different-sized-llms-for-code-generation-in-the-domain-of-automotive-scenario-generation.bib"
+  },
+  "summary": "We ask language models of different sizes to turn driving scenarios into code and check the resulting scenes in a simulator.",
+  "image_alt": "Four CARLA simulations from one Scenic script place a car in different positions around a van.",
+  "image_credit": "Figure 3, top panel"
 }

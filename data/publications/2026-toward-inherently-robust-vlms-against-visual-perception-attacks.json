@@ -26,10 +26,15 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2026-toward-inherently-robust-vlms-against-visual-perception-attacks.webp",
   "links": {
     "pdf": "https://arxiv.org/pdf/2506.11472",
     "paper": "https://arxiv.org/abs/2506.11472",
-    "doi": "https://doi.org/10.1109/IV66570.2026.11624073"
-  }
+    "doi": "https://doi.org/10.1109/IV66570.2026.11624073",
+    "bibtex": "/assets/files/bib/toward-inherently-robust-vlms-against-visual-perception-attacks.bib",
+    "code": "https://github.com/pedram-mohajer/V2LM"
+  },
+  "summary": "We test how vision-language models handle attacks on traffic signs, lane markings, and vehicle detection, both separately and with one model for all three tasks.",
+  "image_alt": "Three examples of visual attacks on traffic signs, lane markings, and vehicle detection.",
+  "image_credit": "Figure 2"
 }

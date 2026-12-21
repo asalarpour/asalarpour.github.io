@@ -17,8 +17,12 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2018-an-empirical-comparison-of-distance-measures-for-multivariate-time-series-clustering.webp",
   "links": {
-    "paper": "https://www.academia.edu/65992248/An_Empirical_Comparison_of_Distance_Measures_for_Multivariate_Time_Series_Clustering"
-  }
+    "paper": "https://www.academia.edu/65992248/An_Empirical_Comparison_of_Distance_Measures_for_Multivariate_Time_Series_Clustering",
+    "bibtex": "/assets/files/bib/an-empirical-comparison-of-distance-measures-for-multivariate-time-series-clustering.bib"
+  },
+  "summary": "The choice of distance measure can change which time series end up together. We compare these measures on sequences with multiple variables.",
+  "image_alt": "A lock-step measure pairs samples at equal times on two trajectories.",
+  "image_credit": "Figure 1"
 }

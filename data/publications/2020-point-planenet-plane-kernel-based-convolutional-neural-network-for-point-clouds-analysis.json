@@ -20,9 +20,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2020-point-planenet-plane-kernel-based-convolutional-neural-network-for-point-clouds-analysis.webp",
   "links": {
     "paper": "https://www.sciencedirect.com/science/article/pii/S1051200419301873",
-    "doi": "https://doi.org/10.1016/j.dsp.2019.102633"
-  }
+    "doi": "https://doi.org/10.1016/j.dsp.2019.102633",
+    "bibtex": "/assets/files/bib/point-planenet-plane-kernel-based-convolutional-neural-network-for-point-clouds-analysis.bib"
+  },
+  "summary": "Point-PlaneNet uses planes as convolution kernels to capture local surfaces when recognizing 3D objects and identifying their parts.",
+  "image_alt": "Point-PlaneNet part predictions beside reference labels for nine 3D objects.",
+  "image_credit": "Figure 7"
 }

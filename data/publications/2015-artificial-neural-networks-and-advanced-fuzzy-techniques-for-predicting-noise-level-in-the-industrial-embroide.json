@@ -20,9 +20,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2015-artificial-neural-networks-and-advanced-fuzzy-techniques-for-predicting-noise-level-in-the-industrial-embroide.webp",
   "links": {
     "paper": "https://www.tandfonline.com/doi/full/10.1080/08839514.2015.1071090",
-    "doi": "https://doi.org/10.1080/08839514.2015.1071090"
-  }
+    "doi": "https://doi.org/10.1080/08839514.2015.1071090",
+    "bibtex": "/assets/files/bib/artificial-neural-networks-and-advanced-fuzzy-techniques-for-predicting-noise-level-in-the-industrial-embroide.bib"
+  },
+  "summary": "We compare neural networks and fuzzy models for estimating workroom noise from the age and configuration of embroidery machines.",
+  "image_alt": "Predicted noise levels by embroidery machine age and number of heads.",
+  "image_credit": "Figure 13"
 }

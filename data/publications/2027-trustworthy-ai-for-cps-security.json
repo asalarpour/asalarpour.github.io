@@ -21,8 +21,12 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/trustworthy-cps.svg",
   "links": {
-    "paper": "https://link.springer.com/book/9783032275950"
-  }
+    "paper": "https://link.springer.com/book/9783032275950",
+    "bibtex": "/assets/files/bib/trustworthy-ai-for-cps-security.bib"
+  },
+  "summary": "This chapter examines what makes AI trustworthy when its decisions affect the physical systems it helps protect.",
+  "image_alt": "A control loop links sensors, an AI controller, and a physical system.",
+  "image_credit": "Concept illustration"
 }

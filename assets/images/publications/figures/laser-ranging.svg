@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="960" height="600" role="img">
+  <title>Overlapping laser scans and human movement</title>
+  <rect width="640" height="400" fill="#f3f7fa"/>
+  <g font-family="Arial, sans-serif" font-size="24" font-weight="600" fill="#17334c" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <g id="scan">
+        <path d="M0 0 333-204A391 391 0 0 1 333 204Z" fill="currentColor" opacity=".09"/>
+        <g fill="none" stroke="currentColor" stroke-width="2" opacity=".65">
+          <path d="M0 0 333-204M0 0 333 204M0 0 390 0M0 0 379-98M0 0 379 98"/>
+          <path d="M81-50a95 95 0 0 1 0 100M165-101a194 194 0 0 1 0 202M250-153a293 293 0 0 1 0 306M333-204a391 391 0 0 1 0 408"/>
+        </g>
+        <rect x="-25" y="-33" width="44" height="66" rx="9" fill="#183e54"/>
+        <circle r="12" fill="currentColor" stroke="white" stroke-width="4"/>
+      </g>
+      <g id="person">
+        <ellipse rx="42" ry="23" fill="currentColor"/>
+        <circle r="21" fill="#f6e6d1" stroke="#183e54" stroke-width="5"/>
+      </g>
+    </defs>
+    <use href="#scan" x="62" y="225" color="#198a83"/>
+    <use href="#scan" transform="translate(578 176) rotate(180)" color="#2e68a0"/>
+    <g fill="none" stroke-width="7" stroke-dasharray="7 15">
+      <path d="M114 363Q180 249 289 236" stroke="#16746d"/>
+      <path d="M494 27Q365 49 335 157" stroke="#315981"/>
+    </g>
+    <use href="#person" transform="translate(281 237) rotate(52)" color="#16746d"/>
+    <use href="#person" transform="translate(338 151) rotate(36)" color="#315981"/>
+  </g>
+</svg>

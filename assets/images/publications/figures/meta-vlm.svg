@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="960" height="600" role="img">
+  <title>Road view and metadata supplied to a driving model</title>
+  <rect width="640" height="400" fill="#f3f7fa"/>
+  <g font-family="Arial, sans-serif" font-size="24" font-weight="600" fill="#17334c" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <clipPath id="view"><rect width="358" height="286" x="25" y="39" rx="15"/></clipPath>
+      <g id="tree"><path d="M0-80V0" stroke="#5a5d55" stroke-width="8"/><ellipse cy="-67" rx="25" ry="46" fill="#459889"/></g>
+    </defs>
+    <g clip-path="url(#view)">
+      <path fill="#bfe1ee" d="M25 39h358v286H25Z"/>
+      <circle cx="278" cy="93" r="27" fill="#fff5cb"/>
+      <path fill="#87b3c7" d="M23 90h47v45h31V80h44v80h30v-45h39v60h55v-47h26V98h96v110H23Z"/>
+      <path fill="#548095" d="M25 57h49v111h40v32H25ZM310 115h73v90h-73Z"/>
+      <path d="M36 73h27M36 95h27M36 117h27M324 131h49M324 154h49" stroke="#e2f0ef" stroke-width="9"/>
+      <path fill="#89c2a1" d="M25 190h358v135H25Z"/>
+      <path fill="#d4ded7" d="M25 288 167 190h74l142 95v40H25Z"/>
+      <path fill="#364f64" d="M4 325 172 190h64l168 135Z"/>
+      <use href="#tree" x="74" y="214"/><use href="#tree" transform="translate(120 196) scale(.65)"/>
+      <use href="#tree" x="353" y="213"/>
+      <path fill="#fff" d="M197 278h14l4 43h-22ZM201 230h6l2 25h-10ZM203 197h2l1 15h-4Z"/>
+      <path stroke="#fff" stroke-width="4" d="M58 325 176 190M350 325 232 190"/>
+      <path d="M311 221V111" stroke="#2c4a5c" stroke-width="6"/>
+      <rect x="294" y="80" width="34" height="86" rx="7" fill="#17334c"/>
+      <circle cx="311" cy="98" r="10" fill="#fa5935"/>
+      <circle cx="311" cy="123" r="10" fill="#48596b"/>
+      <circle cx="311" cy="148" r="10" fill="#48596b"/>
+      <path fill="#d75f2b" d="M218 216 227 193h40l10 23 4 5v18h-66v-16Z"/>
+      <path fill="#25465e" d="M224 215 231 198h33l7 17Z"/>
+      <path stroke="#ffdf87" stroke-width="6" d="M222 226h8m34 0h10"/>
+      <path stroke="#182d42" stroke-width="8" d="M222 240h5m40 0h5"/>
+    </g>
+    <g stroke="#819cb2" fill="none" stroke-width="5">
+      <path d="M392 261h48m-13-11 13 11-13 11M526 183v29m-11-12 11 12 11-12"/>
+    </g>
+    <rect x="430" y="39" width="187" height="132" fill="white" stroke="#c5dce0" stroke-width="2" rx="14"/>
+    <g text-anchor="middle">
+      <text x="523" y="77">Metadata</text>
+      <text x="204" y="364">Camera view</text>
+      <rect x="454" y="222" width="146" height="78" fill="#17334c" rx="13"/>
+      <text x="527" y="272" font-size="34" fill="white">VLM</text>
+    </g>
+    <path d="M454 99h35m-35 23h35m-35 23h35" stroke="#267b86" stroke-width="8"/>
+    <path d="M516 99h70m-70 23h51m-51 23h61" stroke="#a1bcc9" stroke-width="8"/>
+  </g>
+</svg>

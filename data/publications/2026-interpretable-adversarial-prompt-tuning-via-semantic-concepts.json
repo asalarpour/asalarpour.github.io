@@ -21,9 +21,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2026-interpretable-adversarial-prompt-tuning-via-semantic-concepts.webp",
   "links": {
     "paper": "https://openaccess.thecvf.com/content/CVPR2026W/6thAdvML@CV/html/MohajerAnsari_Interpretable_Adversarial_Prompt_Tuning_via_Semantic_Concepts_CVPRW_2026_paper.html",
-    "pdf": "https://openaccess.thecvf.com/content/CVPR2026W/6thAdvML@CV/papers/MohajerAnsari_Interpretable_Adversarial_Prompt_Tuning_via_Semantic_Concepts_CVPRW_2026_paper.pdf"
-  }
+    "pdf": "https://openaccess.thecvf.com/content/CVPR2026W/6thAdvML@CV/papers/MohajerAnsari_Interpretable_Adversarial_Prompt_Tuning_via_Semantic_Concepts_CVPRW_2026_paper.pdf",
+    "bibtex": "/assets/files/bib/interpretable-adversarial-prompt-tuning-via-semantic-concepts.bib"
+  },
+  "summary": "We connect learned prompts to human-readable visual concepts to understand which features a classifier relies on when images come under attack.",
+  "image_alt": "A diagram connects image and text features to interpretable concepts in adversarial prompt tuning.",
+  "image_credit": "Figure 1"
 }

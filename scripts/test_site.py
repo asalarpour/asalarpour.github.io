@@ -44,6 +44,40 @@ class ContentTests(unittest.TestCase):
         self.assertIn('https://github.com/example/project',site.project_html(p))
     def test_six_selected_papers(self):
         self.assertEqual(self.home().count('class="publication publication-compact"'),6)
+    def test_publication_figure_and_summary_on_both_pages(self):
+        paper = self.data[-1][0]
+        paper.update(image="/assets/images/sample.svg", image_alt="A & B",
+                     image_credit="Figure 3", summary="Roads & shadows")
+        paper["links"].update(slides="https://example.org/slides", poster="https://example.org/poster",
+                              dataset="https://example.org/data")
+        for compact in (True, False):
+            html = site.publication_html(paper, compact=compact)
+            self.assertIn('alt="A &amp; B"', html)
+            self.assertIn('data-credit="Figure 3"', html)
+            self.assertIn('class="pub-summary">Roads &amp; shadows', html)
+            self.assertIn('Roads &amp; shadows', html.split('data-search="')[1].split('"')[0])
+            for link in ("Slides", "Poster", "Dataset"):
+                self.assertIn(f">{link}</span>", html)
+            self.assertNotIn(">PDF</span>", html)
+
+    def test_citation_is_safe_and_downloadable(self):
+        paper = self.data[-1][0]
+        with tempfile.TemporaryDirectory() as td, patch.object(site, "ROOT", Path(td)):
+            bib = Path(td) / "assets/files/bib/example.bib"
+            bib.parent.mkdir(parents=True)
+            bib.write_text("@misc{key, title={A & B </template>}}")
+            paper["links"]["bibtex"] = "/assets/files/bib/example.bib"
+            html = site.publication_html(paper)
+            self.assertIn("download data-bibtex", html)
+            self.assertIn("A &amp; B &lt;/template&gt;", html)
+            with self.assertRaises(ValueError):
+                site.citation_text("/assets/files/../../outside.bib")
+
+    def test_publication_link_deduplication(self):
+        paper = self.data[-1][0]
+        paper["links"]["doi"] = paper["links"]["paper"]
+        self.assertEqual(site.publication_links_html(paper).count('class="pub-link"'), 1)
+
     def test_home_includes_every_news_item_in_reverse_date_order(self):
         self.data[4] = [
             dict(date=str(year), label=str(year), kind="Service", text=f"Update {year}")

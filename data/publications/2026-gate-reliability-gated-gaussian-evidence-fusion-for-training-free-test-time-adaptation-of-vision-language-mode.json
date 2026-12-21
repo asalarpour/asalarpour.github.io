@@ -20,13 +20,17 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2026-gate-reliability-gated-gaussian-evidence-fusion-for-training-free-test-time-adaptation-of-vision-language-mode.webp",
   "links": {
     "paper": "https://bmvc2026.bmva.org/proceedings/papers/paper_01531/",
     "pdf": "https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01531.pdf",
     "doi": "https://doi.org/10.5244/C.40.347",
-    "code": "https://github.com/pedram-mohajer/GATE"
+    "code": "https://github.com/pedram-mohajer/GATE",
+    "bibtex": "/assets/files/bib/gate-reliability-gated-gaussian-evidence-fusion-for-training-free-test-time-adaptation-of-vision-language-mode.bib"
   },
   "highlight": "Poster",
-  "equal_first": true
+  "equal_first": true,
+  "summary": "GATE estimates how much to trust new image and text evidence before combining it with a model’s original prediction, without retraining the model.",
+  "image_alt": "GATE combines image and text distributions with zero-shot predictions using reliability estimates.",
+  "image_credit": "Figure 1"
 }

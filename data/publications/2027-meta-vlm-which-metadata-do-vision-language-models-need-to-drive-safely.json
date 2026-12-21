@@ -20,9 +20,15 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/meta-vlm.svg",
   "links": {
-    "paper": "https://mpese.com/publication/fernandez-2027-meta-vlm/"
+    "paper": "https://mpese.com/publication/fernandez-2027-meta-vlm/",
+    "bibtex": "/assets/files/bib/meta-vlm-which-metadata-do-vision-language-models-need-to-drive-safely.bib",
+    "code": "https://github.com/David-FR/MetaVLM",
+    "dataset": "https://github.com/David-FR/MetaVLM/tree/main/scenarios"
   },
-  "highlight": "Oral presentation"
+  "highlight": "Oral presentation",
+  "summary": "We reconstruct 20 real crashes in simulation and test how weather, vehicle motion, and nearby traffic information change a model’s driving decisions.",
+  "image_alt": "A camera view of the road and a separate set of metadata feed into the same driving model.",
+  "image_credit": "Concept illustration"
 }

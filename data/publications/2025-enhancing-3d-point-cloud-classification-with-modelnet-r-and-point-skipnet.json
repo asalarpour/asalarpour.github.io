@@ -18,12 +18,16 @@
   ],
   "note": "",
   "award": "",
-  "image": "/assets/images/publications/modelnet-r-ipria-2025.webp",
+  "image": "/assets/images/publications/figures/2025-enhancing-3d-point-cloud-classification-with-modelnet-r-and-point-skipnet.webp",
   "links": {
     "paper": "https://arxiv.org/abs/2509.05198",
     "pdf": "https://arxiv.org/pdf/2509.05198",
     "code": "https://github.com/m-saeid/ModeNetR_PointSkipNet",
-    "project": "https://m-saeid.github.io/ModeNetR_PointSkipNet/"
+    "project": "https://m-saeid.github.io/ModeNetR_PointSkipNet/",
+    "bibtex": "/assets/files/bib/enhancing-3d-point-cloud-classification-with-modelnet-r-and-point-skipnet.bib"
   },
-  "highlight": "Oral presentation"
+  "highlight": "Oral presentation",
+  "summary": "We examine mislabeled and ambiguous shapes in ModelNet, then pair a revised dataset with a lightweight network for recognizing 3D objects.",
+  "image_alt": "Point clouds in ModelNet show objects flattened into two-dimensional surfaces.",
+  "image_credit": "Figure 3"
 }

@@ -33,7 +33,7 @@
     });
 
     if (summary) {
-      summary.textContent = `${visible} publication${visible === 1 ? '' : 's'} shown`;
+      summary.textContent = `${visible} work${visible === 1 ? '' : 's'} shown`;
     }
     if (empty) empty.style.display = visible ? 'none' : 'block';
   };

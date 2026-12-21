@@ -19,9 +19,13 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2018-kernel-correlation-based-cnn-for-point-cloud-classification-task.webp",
   "links": {
     "paper": "https://doi.org/10.1109/ICCKE.2018.8566273",
-    "doi": "https://doi.org/10.1109/ICCKE.2018.8566273"
-  }
+    "doi": "https://doi.org/10.1109/ICCKE.2018.8566273",
+    "bibtex": "/assets/files/bib/kernel-correlation-based-cnn-for-point-cloud-classification-task.bib"
+  },
+  "summary": "We measure how closely groups of 3D points match learned spatial patterns and use those matches to classify objects.",
+  "image_alt": "ModelNet40 point clouds of an airplane, a chair, a guitar and a lamp.",
+  "image_credit": "Figure 1"
 }

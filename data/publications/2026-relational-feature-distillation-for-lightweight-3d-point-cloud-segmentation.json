@@ -22,11 +22,18 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2026-relational-feature-distillation-for-lightweight-3d-point-cloud-segmentation.webp",
   "links": {
-    "paper": "https://neurips.cc/virtual/2026/poster/148750",
+    "paper": "https://openreview.net/forum?id=vK7LWQHktB",
     "project": "https://m-saeid.github.io/TopoPT/",
-    "code": "https://github.com/m-saeid/TopoPT"
+    "code": "https://github.com/m-saeid/TopoPT",
+    "poster": "https://neurips.cc/virtual/2026/poster/148750",
+    "slides": "https://m-saeid.github.io/TopoPT/assets/slides/topopt-neurips2026-slides.pdf",
+    "bibtex": "/assets/files/bib/relational-feature-distillation-for-lightweight-3d-point-cloud-segmentation.bib"
   },
-  "highlight": "Main-track poster"
+  "highlight": "Main-track poster",
+  "summary": "TopoPT teaches a smaller network how a larger model relates points in a 3D scene, so it can label individual points with fewer parameters.",
+  "image_alt": "TopoPT uses a frozen LitePT-S teacher to train a smaller TrimPT student for point cloud segmentation.",
+  "image_credit": "NeurIPS presentation, slide 5",
+  "image_source": "https://m-saeid.github.io/TopoPT/assets/slides/topopt-neurips2026-slides.pdf"
 }

@@ -21,8 +21,12 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/iclr-adaptation.svg",
   "links": {
-    "paper": "https://openreview.net/forum?id=kYG2bagDWJ"
-  }
+    "paper": "https://openreview.net/forum?id=kYG2bagDWJ",
+    "bibtex": "/assets/files/bib/iclr-tta-under-attack.bib"
+  },
+  "summary": "Can adapting to new images make a model more vulnerable? We compare how test-time adaptation methods respond to adversarial inputs.",
+  "image_alt": "A clean image and a perturbed image feed into a vision-language model that adapts at test time.",
+  "image_credit": "Concept illustration"
 }

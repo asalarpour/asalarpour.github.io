@@ -21,10 +21,14 @@
   ],
   "note": "",
   "award": "",
-  "image": "",
+  "image": "/assets/images/publications/figures/2026-understanding-adversarial-transferability-in-vision-language-models-for-autonomous-driving-a-cross-architecture-analysis.webp",
   "links": {
     "paper": "https://saemobilus.sae.org/articles/understanding-adversarial-transferability-vision-language-models-autonomous-driving-a-cross-architecture-analysis-2026-01-0170",
     "pdf": "https://arxiv.org/pdf/2604.27414",
-    "doi": "https://doi.org/10.4271/2026-01-0170"
-  }
+    "slides": "https://davidferna.com/publications/adversarial-transferability-vlm/presentations/WCX%202026.pdf",
+    "bibtex": "/assets/files/bib/understanding-adversarial-transferability-in-vision-language-models-for-autonomous-driving-a-cross-architecture-analysis.bib"
+  },
+  "summary": "If a patch misleads one driving model, will it also mislead another? We test how the same attack transfers across three model architectures.",
+  "image_alt": "Six frames show a driving model’s responses as a vehicle approaches a highway sign.",
+  "image_credit": "Figure 2"
 }

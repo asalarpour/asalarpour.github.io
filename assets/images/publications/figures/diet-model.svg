@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="960" height="600" role="img">
+  <title>Modeling abdominal fat from dietary inputs</title>
+  <rect width="640" height="400" fill="#f3f7fa"/>
+  <g font-family="Arial, sans-serif" font-size="24" font-weight="600" fill="#17334c" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="none" stroke="#8aa3b0" stroke-width="5">
+      <path d="M181 179h49m-16-14 16 14-16 14M399 179h49m-16-14 16 14-16 14"/>
+    </g>
+    <g transform="translate(105 175)">
+      <path d="M0 30V-62" fill="none" stroke="#b96a24" stroke-width="6"/>
+      <path fill="#d68a2f" d="M0-70q-23-23 0-45 23 22 0 45M-7-44q-38-1-37-38Q-7-79-7-44M7-44q38-1 37-38Q7-79 7-44M-7-4q-38-1-37-38Q-7-39-7-4M7-4q38-1 37-38Q7-39 7-4"/>
+      <path d="M-73 22H73Q60 86 0 86T-73 22" fill="#23877d"/>
+      <path d="M-74 22H74" stroke="#155764" stroke-width="10"/>
+    </g>
+    <g transform="translate(314 175)">
+      <rect x="-62" y="-62" width="124" height="124" rx="20" fill="#17334c"/>
+      <path d="M-29 24 0-31 29 24ZM-29-30 0 25 29-30Z" fill="none" stroke="#9dcbdc" stroke-width="3"/>
+      <g fill="#7ae1c7"><circle cx="-29" cy="-30" r="10"/><circle cy="-31" r="10"/><circle cx="29" cy="-30" r="10"/><circle cx="-29" cy="24" r="10"/><circle cy="25" r="10"/><circle cx="29" cy="24" r="10"/></g>
+    </g>
+    <g transform="translate(528 177)">
+      <path d="M-8 44v32h14m18-31v31h14" fill="none" stroke="#ae662f" stroke-width="7"/>
+      <path d="m45-58 34 12-27 8" fill="#f08f39"/>
+      <path d="M5-75q-13-30 6-25 9-21 21-2 26-11 17 22Z" fill="#cd5222"/>
+      <path d="M-37-15Q-5-9 5-64C8-107 64-90 57-51 48-14 73 8 43 40Q2 79-38 36L-69-25Z" fill="#296886"/>
+      <path d="M-42 0Q-5-11 16 6 31 36-6 30Z" fill="#81bdc7"/>
+      <circle cx="36" cy="-65" r="5" fill="white"/>
+    </g>
+    <g text-anchor="middle"><text x="105" y="317">Diet</text><text x="314" y="317">Model</text><text x="521" y="317">Abdominal fat</text></g>
+  </g>
+</svg>
