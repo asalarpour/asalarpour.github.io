@@ -19,7 +19,7 @@
   "award": "",
   "image": "/assets/images/publications/figures/2019-line-segment-based-trajectory-similarity-measure-using-time-warping-technique.webp",
   "links": {
-    "paper": "https://www.magiran.com/paper/2010976/line-segment-based-trajectory-similarity-measure-using-time-warping-technique?lang=en",
+    "paper": "https://tjee.tabrizu.ac.ir/article_8825.html",
     "bibtex": "/assets/files/bib/line-segment-based-trajectory-similarity-measure-using-time-warping-technique.bib"
   },
   "summary": "We match line segments along two paths and adjust for timing differences so trajectories can be compared even when travel speeds vary.",

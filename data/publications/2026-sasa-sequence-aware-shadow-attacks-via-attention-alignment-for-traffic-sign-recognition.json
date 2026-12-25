@@ -29,5 +29,6 @@
   "equal_first": true,
   "summary": "SASA follows a traffic sign across video frames and uses the model’s attention to find shadows that keep misleading it as the vehicle approaches.",
   "image_alt": "A left-turn sign under three shadow patterns, shown at two settings each.",
-  "image_credit": "Figure 3, first two rows"
+  "image_credit": "Figure 3, first two rows",
+  "featured_order": 6
 }

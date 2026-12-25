@@ -30,5 +30,6 @@
   "highlight": "Spotlight · Oral",
   "summary": "Can a small printed patch fool an object detector? PatchBandit adjusts the patch’s position, appearance, and size within a fixed number of queries.",
   "image_alt": "A printed patch changes the detector’s top prediction from bicycle to motorbike.",
-  "image_credit": "Figure 1(a–b)"
+  "image_credit": "Figure 1(a–b)",
+  "featured_order": 5
 }

@@ -168,6 +168,10 @@ def validate(
         for pid in theme.get("publications", []):
             if pid not in pub_ids:
                 errors.append(f"research theme '{theme['id']}' references unknown publication: {pid}")
+    for entry in teaching.get("mentoring", []):
+        for label, pid in entry.get("paper_links", {}).items():
+            if pid not in pub_ids or not label or label not in entry.get("summary", ""):
+                errors.append(f"invalid mentoring link '{label}' to '{pid}'")
     if not teaching.get("current"):
         errors.append("teaching.json must contain current courses")
     if not service.get("conference_reviewing"):
@@ -522,7 +526,9 @@ def project_html(project: dict[str, Any]) -> str:
     facts = "".join(
         f"<div><dt>{label}</dt><dd>{esc(project.get(key, ''))}</dd></div>"
         for key, label in (("period", "Period"), ("sponsor", "Sponsor"), ("role", "Role"),
-                           ("total_value", "Total project value"), ("clemson_share", "Clemson share"))
+                           ("total_value", "Total project value"), ("clemson_share", "Clemson share"),
+                           ("submitted", "Submitted"), ("program", "Program"),
+                           ("pi", "Principal investigator"), ("requested", "Amount requested"))
         if project.get(key)
     )
     raw_links = project.get("links", [])
@@ -536,7 +542,7 @@ def project_html(project: dict[str, Any]) -> str:
     <span class="project-status">{esc(project.get('status', ''))}</span>
     <h3>{esc(project['title'])}</h3>
     <p>{esc(project['summary'])}</p>
-    <p class="keyword-line">{esc(topics)}</p>
+    {f'<p class="keyword-line">{esc(topics)}</p>' if topics else ''}
     {links_html}
   </div>
   <dl class="project-facts">{facts}</dl>
@@ -625,7 +631,10 @@ def page_hero(title: str, lead: str, eyebrow: str = "") -> str:
 
 
 def home_page(site: dict[str, Any], profile: dict[str, Any], research: dict[str, Any], projects: list[dict[str, Any]], news: list[dict[str, Any]], publications: list[dict[str, Any]]) -> str:
-    featured = sorted([p for p in publications if p.get("featured")], key=lambda p: (-p["year"], p.get("order", 999)))[:site.get("home_publication_limit", 6)]
+    featured = sorted(
+        (p for p in publications if p.get("featured")),
+        key=lambda p: (-p["year"], p.get("featured_order", p.get("order", 999))),
+    )[:site.get("home_publication_limit", 6)]
     theme_cards = "".join(
         f"""
 <article class="focus-item">
@@ -718,7 +727,7 @@ def research_page(site: dict[str, Any], profile: dict[str, Any], research: dict[
         links = []
         for pid in theme.get("publications", []):
             pub = by_id[pid]
-            label = f"{pub['venue_short']} {pub['year']}"
+            label = pub.get("short_title") or f"{pub['venue_short']} {pub['year']}"
             links.append(f'<a href="/publications/#pub-{esc(pid)}" title="{esc(pub["title"])}">{esc(label)}</a>')
         return " · ".join(links) or esc(" · ".join(theme.get("keywords", [])))
 
@@ -742,7 +751,7 @@ def research_page(site: dict[str, Any], profile: dict[str, Any], research: dict[
         <div class="prose"><h2>Overview</h2>{bios}</div>
         <div class="theme-grid">{cards}</div>
         <section id="projects" class="section" style="padding-bottom:0">
-          <div class="section-heading"><div><p class="eyebrow">Projects</p><h2>Research funding</h2></div></div>
+          <div class="section-heading"><div><p class="eyebrow">Projects</p><h2>Research funding and proposals</h2></div></div>
           {projects_html}
         </section>
       </div>
@@ -783,10 +792,23 @@ def publications_page(site: dict[str, Any], profile: dict[str, Any], publication
     return page_shell(site=site, profile=profile, title="Publications", description="Publications by Amir Salarpour in autonomous perception, adversarial machine learning, vision-language models, and 3D computer vision.", path="/publications/", active="publications", body=body, extra_script='<script src="/assets/js/publications.js" defer></script>')
 
 
+def mentoring_summary(item: dict[str, Any]) -> str:
+    """Link paper mentions to their entries without embedding HTML in the data."""
+    labels = item.get("paper_links", {})
+    if not labels:
+        return esc(item["summary"])
+    pattern = "(" + "|".join(re.escape(label) for label in sorted(labels, key=len, reverse=True)) + ")"
+    return "".join(
+        f'<a href="/publications/#pub-{esc(labels[part])}">{esc(part)}</a>'
+        if part in labels else esc(part)
+        for part in re.split(pattern, item["summary"])
+    )
+
+
 def teaching_page(site: dict[str, Any], profile: dict[str, Any], teaching: dict[str, Any]) -> str:
     current = "".join(
         f"""
-<article class="course-card"><div class="course-code">{esc(c['course'])}</div><div><h3>{esc(c['title'])}</h3><p>{esc(c['role'])} · {esc(c['institution'])} · {esc(c['term'])}</p></div></article>"""
+<article class="course-card"><div class="course-code">{esc(c['course'])}</div><div><h3>{esc(c['title'])}</h3><p>{esc(c['role'])} · {esc(c.get('level') or c['institution'])} · {esc(c['term'])}</p></div></article>"""
         for c in teaching["current"]
     )
     grad = "".join(f"<li>{esc(x)}</li>" for x in teaching["prior"]["graduate"])
@@ -796,7 +818,7 @@ def teaching_page(site: dict[str, Any], profile: dict[str, Any], teaching: dict[
     mentors = "".join(
         f'<article class="course-card"><div class="course-code">{esc(item["period"])}</div>'
         f'<div><h3>{esc(item["title"])}</h3><p>{esc(item["institution"])}</p>'
-        f'<p>{esc(item["summary"])}</p></div></article>'
+        f'<p>{mentoring_summary(item)}</p></div></article>'
         for item in teaching["mentoring"]
     )
     body = f"""
@@ -853,7 +875,7 @@ def service_page(site: dict[str, Any], profile: dict[str, Any], service: dict[st
     <div class="section-heading"><div><h2>Honors &amp; Awards</h2></div></div>
     <div class="service-list">{''.join(awards)}</div>
   </div></section>
-  <section class="section"><div class="container">
+  <section class="section" id="conference-service"><div class="container">
     <div class="section-heading"><div><h2>Conference service</h2></div></div>
     <div class="two-column-list">
       <div class="list-block"><h3>Program committees</h3>{item_list(service['program_committees'])}</div>

@@ -1,0 +1,41 @@
+{
+  "id": "lang3dseg",
+  "title": "Lang3DSeg: Annotation-Free Open-Vocabulary 3D Segmentation with Point Transformers",
+  "authors": [
+    "Cigdem Kokenoz",
+    "Amir Salarpour",
+    "Alkim Domeke",
+    "Christopher Salas",
+    "Pedram MohajerAnsari",
+    "Long Cheng",
+    "Mert D. Pesé",
+    "Bing Li"
+  ],
+  "year": 2026,
+  "venue_short": "arXiv",
+  "venue": "arXiv preprint arXiv:2610.00855, 2026.",
+  "type": "Preprint",
+  "status": "Preprint",
+  "featured": false,
+  "order": 20,
+  "topics": [
+    "3D vision",
+    "LiDAR",
+    "Semantic segmentation",
+    "Vision-language models"
+  ],
+  "note": "",
+  "award": "",
+  "image": "/assets/images/publications/figures/2026-lang3dseg.webp",
+  "links": {
+    "paper": "https://arxiv.org/abs/2610.00855",
+    "pdf": "https://arxiv.org/pdf/2610.00855",
+    "doi": "https://doi.org/10.48550/arXiv.2610.00855",
+    "bibtex": "/assets/files/bib/lang3dseg.bib"
+  },
+  "summary": "Lang3DSeg learns from camera images labeled by a vision-language model. At test time, it identifies objects and road surfaces from a single LiDAR scan alone.",
+  "image_alt": "Colored points on a street scene mark cars in blue, vegetation in green and the road in gray.",
+  "image_credit": "Figure 1, top panel",
+  "image_source": "https://arxiv.org/pdf/2610.00855#page=1",
+  "short_title": "Lang3DSeg (arXiv 2026)"
+}

@@ -9,9 +9,9 @@
   ],
   "year": 2027,
   "venue_short": "WACV",
-  "venue": "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2027.",
+  "venue": "Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), January 2027, pp. 5218–5227.",
   "type": "Conference paper",
-  "status": "Accepted",
+  "status": "Published",
   "featured": true,
   "order": 2,
   "topics": [
@@ -20,15 +20,17 @@
   ],
   "note": "",
   "award": "",
-  "image": "/assets/images/publications/figures/meta-vlm.svg",
+  "image": "/assets/images/publications/figures/2027-meta-vlm.svg",
   "links": {
-    "paper": "https://mpese.com/publication/fernandez-2027-meta-vlm/",
+    "paper": "https://openaccess.thecvf.com/content/WACV2027/html/Fernandez_Meta-VLM_Which_Metadata_Do_Vision-Language_Models_Need_to_Drive_Safely_WACV_2027_paper.html",
     "bibtex": "/assets/files/bib/meta-vlm-which-metadata-do-vision-language-models-need-to-drive-safely.bib",
     "code": "https://github.com/David-FR/MetaVLM",
-    "dataset": "https://github.com/David-FR/MetaVLM/tree/main/scenarios"
+    "dataset": "https://github.com/David-FR/MetaVLM/tree/main/scenarios",
+    "pdf": "https://openaccess.thecvf.com/content/WACV2027/papers/Fernandez_Meta-VLM_Which_Metadata_Do_Vision-Language_Models_Need_to_Drive_Safely_WACV_2027_paper.pdf"
   },
   "highlight": "Oral presentation",
-  "summary": "We reconstruct 20 real crashes in simulation and test how weather, vehicle motion, and nearby traffic information change a model’s driving decisions.",
-  "image_alt": "A camera view of the road and a separate set of metadata feed into the same driving model.",
-  "image_credit": "Concept illustration"
+  "summary": "What does a driving model need beyond a camera image? Across 20 reconstructed crashes, vehicle state and weather retained about 93% of the accuracy of full metadata with 43% fewer tokens.",
+  "image_alt": "The same simulated highway scene in clear weather and fog. Both views show a vehicle approaching a highway barrier.",
+  "image_credit": "Meta-VLM dataset, scenario 13",
+  "image_source": "https://github.com/David-FR/MetaVLM/blob/main/scenarios/13_REP_MTV.md"
 }

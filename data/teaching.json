@@ -7,14 +7,16 @@
       "title": "Computer Security Principles",
       "term": "Spring 2026",
       "institution": "Clemson University",
-      "role": "Instructor of Record"
+      "role": "Instructor of Record",
+      "level": "Undergraduate and graduate"
     },
     {
       "course": "CPSC 8580",
       "title": "Security in Emerging Computing and Networking Systems",
       "term": "Spring 2025",
       "institution": "Clemson University",
-      "role": "Instructor of Record"
+      "role": "Instructor of Record",
+      "level": "Graduate"
     }
   ],
   "prior": {
@@ -41,20 +43,28 @@
   "doctoral_teaching": {
     "institution": "Bu-Ali Sina University",
     "role": "Instructor of Record and Teaching Assistant · 2012–2018",
-    "summary": "During my Ph.D., I taught undergraduate and graduate courses, designed assignments and exams, and led recitations and labs. As head teaching assistant, I coordinated the teaching team."
+    "summary": "During my Ph.D., I taught Expert Systems at the graduate level and Programming at the undergraduate level. I designed assignments and exams, led recitations and labs, and coordinated the teaching team as head teaching assistant."
   },
   "mentoring": [
     {
       "institution": "Clemson University",
       "period": "2024–present",
       "title": "Ph.D. co-advising and mentoring",
-      "summary": "My joint work with doctoral students includes studies of test-time adaptation under attack (ICLR 2027), the metadata that vision-language models need for driving (Meta-VLM, WACV 2027) and training-free adaptation (GATE, BMVC 2026)."
+      "summary": "I co-advise doctoral students on test-time adaptation under attack (ICLR 2027), driving decisions with limited metadata (Meta-VLM, WACV 2027), and training-free adaptation (GATE, BMVC 2026).",
+      "paper_links": {
+        "ICLR 2027": "iclr-tta-under-attack",
+        "Meta-VLM, WACV 2027": "meta-vlm-which-metadata-do-vision-language-models-need-to-drive-safely",
+        "GATE, BMVC 2026": "gate-reliability-gated-gaussian-evidence-fusion-for-training-free-test-time-adaptation-of-vision-language-mode"
+      }
     },
     {
       "institution": "Clemson University",
       "period": "2025–present",
       "title": "Visiting master’s researchers",
-      "summary": "I mentor visiting students from Germany on generating driving scenarios with language models, vision-language-action models and secure collaborative perception."
+      "summary": "I have mentored two visiting master’s students from Germany on generating driving scenarios with language models and on secure vehicle perception.",
+      "paper_links": {
+        "generating driving scenarios": "david-vs-goliath-a-comparative-study-of-different-sized-llms-for-code-generation-in-the-domain-of-automotive-scenario-generation"
+      }
     },
     {
       "institution": "Clemson University",
@@ -72,7 +82,12 @@
       "institution": "Sirjan University of Technology",
       "period": "2018–2023",
       "title": "Theses and capstone projects",
-      "summary": "I supervised 6 master’s theses and more than 30 undergraduate capstone projects. I also co-advised one Ph.D. student in 2022–2023. A former master’s student, Mohammad Saeid, led three of our papers on efficient 3D point cloud learning (NeurIPS, ICRA and IEEE IV 2026)."
+      "summary": "I supervised six master’s theses and more than 30 undergraduate capstone projects. I also co-advised one Ph.D. student in 2022–2023. A former master’s student, Mohammad Saeid, was first author on three of our papers on efficient 3D perception (NeurIPS 2026, ICRA 2026, and IEEE IV 2026).",
+      "paper_links": {
+        "NeurIPS 2026": "relational-feature-distillation-for-lightweight-3d-point-cloud-segmentation",
+        "ICRA 2026": "slnet-a-super-lightweight-geometry-adaptive-network-for-3d-point-cloud-recognition",
+        "IEEE IV 2026": "npnet-a-non-parametric-network-with-adaptive-gaussian-fourier-positional-encoding-for-3d-classification-and-se"
+      }
     }
   ],
   "areas": [

@@ -32,5 +32,6 @@
   "equal_first": true,
   "summary": "GATE estimates how much to trust new image and text evidence before combining it with a model’s original prediction, without retraining the model.",
   "image_alt": "GATE combines image and text distributions with zero-shot predictions using reliability estimates.",
-  "image_credit": "Figure 1"
+  "image_credit": "Figure 1",
+  "featured_order": 3
 }
